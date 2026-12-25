@@ -50,7 +50,7 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
 
-    /* Light Mode Overrides */
+    /* Ultra-Premium Light Mode Overrides */
     body.light-theme {
       background-color: #f4f7fb;
       color: #0f172a;
@@ -60,12 +60,12 @@
         linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
         linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
     }
-    body.light-theme .orb-1 { background: rgba(37, 99, 235, 0.09); }
-    body.light-theme .orb-2 { background: rgba(14, 165, 233, 0.08); }
+    body.light-theme .orb-1 { background: rgba(37, 99, 235, 0.08); }
+    body.light-theme .orb-2 { background: rgba(14, 165, 233, 0.07); }
     body.light-theme .glass-panel {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.96);
       border-color: rgba(15, 23, 42, 0.12);
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.07);
       color: #0f172a;
     }
     body.light-theme .text-white { color: #0f172a !important; }
@@ -73,6 +73,21 @@
     body.light-theme .text-slate-200,
     body.light-theme .text-slate-300 { color: #334155 !important; }
     body.light-theme .text-slate-400 { color: #64748b !important; }
+    body.light-theme .text-sky-300,
+    body.light-theme .text-sky-400 { color: #0369a1 !important; }
+    body.light-theme .text-emerald-300,
+    body.light-theme .text-emerald-400 { color: #047857 !important; }
+    body.light-theme .text-amber-300,
+    body.light-theme .text-amber-400 { color: #b45309 !important; }
+    body.light-theme .text-rose-300,
+    body.light-theme .text-rose-400 { color: #be123c !important; }
+    body.light-theme .bg-slate-800,
+    body.light-theme .bg-slate-800\/70,
+    body.light-theme .bg-slate-800\/80 {
+      background-color: #e2e8f0 !important;
+      color: #0f172a !important;
+      border-color: rgba(15, 23, 42, 0.14) !important;
+    }
     body.light-theme .bg-navy-950\/80,
     body.light-theme .bg-navy-950\/90,
     body.light-theme .bg-navy-950\/75,
@@ -83,10 +98,21 @@
       color: #0f172a !important;
       border-color: rgba(15, 23, 42, 0.14) !important;
     }
+    body.light-theme .custom-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230369a1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    }
     body.light-theme .custom-select option { background-color: #ffffff; color: #0f172a; }
+    /* Keep gradient CTA buttons, cards, and mismatch modal high-contrast white text */
+    body.light-theme button.bg-gradient-to-r,
+    body.light-theme button.bg-emerald-600,
+    body.light-theme button.bg-rose-600,
+    body.light-theme button.bg-sky-500,
     body.light-theme footer .text-white,
     body.light-theme .flip-face .text-white,
-    body.light-theme .card-3d .text-white { color: #ffffff !important; }
+    body.light-theme .card-3d .text-white,
+    body.light-theme #mismatchModal .text-white { color: #ffffff !important; }
+    body.light-theme #mismatchModal .text-rose-200 { color: #fecdd3 !important; }
+    body.light-theme #mismatchModal .text-rose-300 { color: #fda4af !important; }
 
     .emv-chip {
       width: 42px; height: 30px; border-radius: 6px;
@@ -633,6 +659,7 @@
     function buildFlipCardHTML(card, mode = 'full', idPrefix = 'flip') {
       const numHtml = formatCardNumberForMode(card, mode);
       const holderClass = mode === 'full' ? '' : 'blurred-name';
+      const cvcDisplay = mode === 'full' ? card.cvv : '•••';
       return `
         <div class="flip-scene" onclick="this.querySelector('.flip-inner').classList.toggle('is-flipped')">
           <div id="${idPrefix}Inner" class="flip-inner">
@@ -666,7 +693,7 @@
                     </div>
                     <div class="flex flex-col items-end">
                       <span class="text-white/65 text-[8px]">CVC</span>
-                      <span class="font-mono text-xs font-bold text-amber-300 mt-0.5">${card.cvv}</span>
+                      <span class="font-mono text-xs font-bold text-amber-300 mt-0.5">${cvcDisplay}</span>
                     </div>
                   </div>
                 </div>
@@ -684,7 +711,7 @@
                 <div class="flex items-center gap-2">
                   <div class="flex-1 bg-slate-100 text-slate-900 rounded px-3 py-1 flex items-center justify-between border border-slate-300">
                     <span class="text-[9px] italic font-serif text-slate-600">Authorized Signature</span>
-                    <span class="font-mono text-xs font-bold text-slate-900">CVC ${card.cvv}</span>
+                    <span class="font-mono text-xs font-bold text-slate-900">CVC ${cvcDisplay}</span>
                   </div>
                   <div class="w-8 h-6 rounded holo-badge border border-white/60 shrink-0"></div>
                 </div>
@@ -955,8 +982,11 @@
 
     function renderDetail() {
       const c = selectedCard;
-      const specNum = showCardNumberInDetail ? formatCardNumberForMode(c, 'partial_blur') : `•••• •••• •••• ${c.last4}`;
-      const eye = `<button type="button" onclick="toggleCardNumberVisibility(event)" class="px-2 py-0.5 rounded bg-slate-800 border border-slate-600/50 text-sky-300 text-xs cursor-pointer">${showCardNumberInDetail ? 'Hide' : 'Show'}</button>`;
+      const mode = showCardNumberInDetail ? 'partial_blur' : 'masked';
+      const cardNumHtml = formatCardNumberForMode(c, mode);
+      const holderClass = showCardNumberInDetail ? '' : 'blurred-name';
+      const cvcDisplay = showCardNumberInDetail ? c.cvv : '•••';
+      const eye = `<button type="button" onclick="toggleCardNumberVisibility(event)" class="px-2.5 py-0.5 rounded bg-slate-800 border border-slate-600/50 text-sky-300 text-xs font-semibold cursor-pointer">${showCardNumberInDetail ? 'Hide' : 'Show'}</button>`;
       document.getElementById('detailCardFront').style.background = c.gradient;
       document.getElementById('detailCardFront').innerHTML = `
         <div class="flex justify-between items-start relative z-10">
@@ -978,12 +1008,12 @@
 
         <div class="space-y-2.5 relative z-10">
           <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-base sm:text-lg tracking-[0.16em] text-white drop-shadow">•••• •••• •••• ${c.last4}</span>
+            <span class="font-mono text-base sm:text-lg tracking-[0.16em] text-white drop-shadow">${cardNumHtml}</span>
           </div>
           <div class="flex items-end justify-between text-[10px] uppercase tracking-wider">
             <div class="flex flex-col">
               <span class="text-white/65 text-[8px]">Card Holder</span>
-              <span class="font-mono text-xs sm:text-sm text-white mt-0.5 blurred-name">${c.holder}</span>
+              <span class="font-mono text-xs sm:text-sm text-white mt-0.5 ${holderClass}">${c.holder}</span>
             </div>
             <div class="flex items-end gap-4">
               <div class="flex flex-col items-end">
@@ -992,7 +1022,7 @@
               </div>
               <div class="flex flex-col items-end">
                 <span class="text-white/65 text-[8px]">CVC</span>
-                <span class="font-mono text-xs sm:text-sm font-bold text-amber-300 mt-0.5">${c.cvv}</span>
+                <span class="font-mono text-xs sm:text-sm font-bold text-amber-300 mt-0.5">${cvcDisplay}</span>
               </div>
             </div>
           </div>
@@ -1014,14 +1044,14 @@
             <div class="flex items-center gap-2">
               <div class="flex-1 bg-slate-100 text-slate-900 rounded px-3 py-1.5 flex items-center justify-between border border-slate-300">
                 <span class="text-[9px] italic font-serif text-slate-600">Authorized Signature · Not valid unless signed</span>
-                <span class="font-mono text-xs font-bold tracking-wider text-slate-900">CVC ${c.cvv}</span>
+                <span class="font-mono text-xs font-bold tracking-wider text-slate-900">CVC ${cvcDisplay}</span>
               </div>
               <div class="w-9 h-7 rounded holo-badge border border-white/60 shrink-0 shadow" title="Security Hologram"></div>
             </div>
 
             <div class="flex items-center justify-between text-[9px] text-white/85 font-mono bg-black/25 rounded-lg px-3 py-1.5 border border-white/10">
               <span>EXP: <strong>${c.expiry}</strong></span>
-              <span>HOLDER: <strong class="blurred-name">${c.holder}</strong></span>
+              <span>HOLDER: <strong class="${holderClass}">${c.holder}</strong></span>
               <span>${c.currency}</span>
             </div>
           </div>
@@ -1036,11 +1066,11 @@
       document.getElementById('detailCountryPill').textContent = `${c.flag} ${c.countryName}`;
       document.getElementById('detailNetworkPill').textContent = `${c.network} Debit · ${c.currency}`;
       document.getElementById('detailTitle').textContent = c.title;
-      document.getElementById('detailDescription').textContent = `${c.bank} ${c.tier} Debit in ${c.countryName}. Expiry: ${c.expiry}, CVC: ${c.cvv}, Balance: ${c.balanceFormatted}. Tap card above to flip and inspect full front & back security details.`;
+      document.getElementById('detailDescription').textContent = `${c.bank} ${c.tier} Debit in ${c.countryName} (Balance: ${c.balanceFormatted}). Eligible for online transactions, worldwide e-commerce transactions, international checkout portals, recurring digital subscriptions, contactless NFC tap-to-pay, and global ATM withdrawals. Tap card above to flip Front / Back.`;
       document.getElementById('detailSpecs').innerHTML = `
-        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Card Number</dt><dd class="flex items-center gap-2 font-mono">${specNum} ${eye}</dd></div>
-        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Card Holder</dt><dd class="blurred-name font-mono">${c.holder}</dd></div>
-        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Expiry / CVC</dt><dd class="font-mono">${c.expiry} / ${c.cvv}</dd></div>
+        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Card Number</dt><dd class="flex items-center gap-2 font-mono">${cardNumHtml} ${eye}</dd></div>
+        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Card Holder</dt><dd class="${holderClass} font-mono">${c.holder}</dd></div>
+        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Expiry / CVC</dt><dd class="font-mono">${c.expiry} / ${cvcDisplay}</dd></div>
         <div class="flex justify-between py-2"><dt class="text-slate-400">Balance</dt><dd class="font-mono text-emerald-400 font-bold">${c.balanceFormatted}</dd></div>
       `;
       document.getElementById('detailTotalFee').textContent = c.feeFormatted;
@@ -1190,7 +1220,7 @@
         <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Reference</dt><dd class="font-mono text-sky-300">${r.ref}</dd></div>
         <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Card</dt><dd>${c.title || '-'} (${c.countryName || '-'})</dd></div>
         <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Card Number</dt><dd class="font-mono">${cardNumRow}</dd></div>
-        <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Holder / Expiry / CVC</dt><dd class="font-mono">${isOk ? (c.holder || '-') : `<span class="blurred-name">${c.holder || '-'}</span>`} · ${c.expiry || '-'} · ${c.cvv || '-'}</dd></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Holder / Expiry / CVC</dt><dd class="font-mono">${isOk ? (c.holder || '-') : `<span class="blurred-name">${c.holder || '-'}</span>`} · ${c.expiry || '-'} · ${isOk ? (c.cvv || '-') : '•••'}</dd></div>
         <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Balance</dt><dd class="font-mono text-emerald-400">${c.balanceFormatted || '-'}</dd></div>
         <div class="flex justify-between py-1.5"><dt class="text-slate-400">Fee</dt><dd class="font-mono text-amber-400">${c.feeFormatted || '-'}</dd></div>
       `;
