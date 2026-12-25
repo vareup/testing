@@ -99,10 +99,6 @@
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <button id="flowBadgeBtn" onclick="showModeView()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer">
-          <span id="flowBadgeDot" class="w-2 h-2 rounded-full"></span>
-          <span id="flowBadgeText"></span>
-        </button>
         <button id="jumpHistoryBtn" onclick="scrollToHistory()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-500/10 hover:bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-semibold cursor-pointer">
           History (<span id="headerHistoryCount">0</span>)
         </button>
@@ -145,35 +141,7 @@
       </div>
     </section>
 
-    <!-- 2. FLOW SELECTOR -->
-    <section id="modeView" class="hidden min-h-[calc(100vh-140px)] flex flex-col items-center justify-center px-4 py-14 animate-fade">
-      <div class="text-center max-w-2xl mb-10">
-        <div class="inline-flex items-center gap-2 bg-navy-900/80 border border-sky-400/20 rounded-full px-4 py-1.5 mb-5 text-xs text-slate-300">
-          <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
-          Choose your portal flow mode
-        </div>
-        <h1 class="font-syne font-extrabold text-4xl sm:text-5xl text-white leading-tight mb-4">
-          NexaPay Card Portal <span class="bg-gradient-to-r from-blue-400 to-sky-300 bg-clip-text text-transparent">Flow Controller</span>
-        </h1>
-        <p class="text-slate-400 text-sm sm:text-base">
-          Select Success Flow or Failed Flow. Both outcomes are recorded together in the unified Transaction History panel.
-        </p>
-      </div>
-      <div class="flex flex-col sm:flex-row gap-5 w-full max-w-xl">
-        <button onclick="selectFlowMode('success')" class="flex-1 rounded-2xl border border-emerald-500/25 bg-navy-900/85 p-6 text-left hover:border-emerald-400/50 transition-all cursor-pointer">
-          <h3 class="font-syne font-bold text-lg text-white mb-1.5">Success Flow</h3>
-          <p class="text-sm text-slate-400">Requires a verified reference number set in Admin Panel to approve issuance.</p>
-          <div class="mt-4 text-emerald-400 text-xs font-syne font-bold uppercase">Start simulation →</div>
-        </button>
-        <button onclick="selectFlowMode('failed')" class="flex-1 rounded-2xl border border-rose-500/25 bg-navy-900/85 p-6 text-left hover:border-rose-400/50 transition-all cursor-pointer">
-          <h3 class="font-syne font-bold text-lg text-white mb-1.5">Failed Flow</h3>
-          <p class="text-sm text-slate-400">Simulates a declined state and advises selecting a higher payment tier.</p>
-          <div class="mt-4 text-rose-400 text-xs font-syne font-bold uppercase">Start simulation →</div>
-        </button>
-      </div>
-    </section>
-
-    <!-- 3. CATALOG VIEW -->
+    <!-- 2. CATALOG VIEW (DIRECT AFTER LOGIN) -->
     <section id="catalogView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 animate-fade">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
         <div>
@@ -207,7 +175,7 @@
       </div>
     </section>
 
-    <!-- 4. DETAIL VIEW -->
+    <!-- 3. DETAIL VIEW -->
     <section id="detailView" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 animate-fade">
       <button onclick="showCatalog()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl glass-panel text-slate-300 hover:text-white text-sm font-semibold mb-7 cursor-pointer">
         ← Back to All Cards
@@ -254,7 +222,7 @@
       </div>
     </section>
 
-    <!-- 5. UNIFIED TRANSACTION HISTORY PANEL (SUCCESS + FAILED TOGETHER) -->
+    <!-- 4. UNIFIED TRANSACTION HISTORY PANEL (SUCCESS + FAILED TOGETHER) -->
     <section id="historySection" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 animate-fade">
       <div class="glass-panel rounded-3xl p-6 sm:p-7 border border-sky-400/20">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
@@ -307,11 +275,11 @@
           <span class="text-xs text-slate-400">Issuance Amount</span>
           <span id="modalCardFee" class="font-mono font-bold text-lg text-amber-400"></span>
         </div>
-        <label for="txRefInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">WhatsApp Reference Number</label>
-        <input id="txRefInput" type="text" placeholder="Enter verified reference number"
+        <label for="txRefInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">WhatsApp Reference / Transaction ID</label>
+        <input id="txRefInput" type="text" placeholder="Enter transaction ID or reference number"
           class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-slate-600/40 focus:border-sky-400 text-white font-mono text-sm outline-none mb-2" />
-        <p id="refMatchError" class="hidden text-xs text-rose-400 font-medium mb-3">
-          Reference mismatch! Enter the exact verified reference number configured in the Admin Panel.
+        <p id="refMatchError" class="hidden text-xs text-rose-400 font-semibold mb-3">
+          Transaction ID and TRX ID not matched
         </p>
         <button onclick="runVerification()" class="mt-2 w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white font-syne font-bold text-sm cursor-pointer">
           Verify &amp; Process Purchase
@@ -334,10 +302,42 @@
         <span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-300 text-xs font-semibold mb-2">Failed · Declined</span>
         <h3 class="font-syne font-bold text-xl text-white">Transaction Declined</h3>
         <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-          Reference <span id="failedTxRef" class="font-mono text-rose-300"></span> could not complete in Failed Flow. Please select a higher payment tier or switch to Success Flow with a verified reference.
+          Reference <span id="failedTxRef" class="font-mono text-rose-300"></span> could not complete in Failed Flow. Please select a higher payment tier or turn Success Flow ON in Admin Panel.
         </p>
         <button onclick="resetPurchaseModal()" class="mt-6 w-full py-3 rounded-xl bg-rose-600 text-white font-semibold text-sm cursor-pointer">Retry</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LARGE RED REFERENCE MISMATCH POPUP -->
+  <div id="mismatchModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="w-full max-w-lg rounded-3xl bg-[#18070d] border-2 border-rose-500/70 shadow-[0_0_60px_rgba(244,63,94,0.35)] p-7 sm:p-8 relative animate-fade text-center">
+      <button onclick="closeMismatchModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-rose-950/90 hover:bg-rose-900 text-rose-200 border border-rose-500/40 flex items-center justify-center cursor-pointer">✕</button>
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-rose-500/20 border border-rose-400/50 flex items-center justify-center text-rose-400 mb-5">
+        <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="15" y1="9" x2="9" y2="15"></line>
+          <line x1="9" y1="9" x2="15" y2="15"></line>
+        </svg>
+      </div>
+      <div class="inline-block px-3.5 py-1 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold uppercase tracking-wider mb-3">
+        Cannot Match
+      </div>
+      <h3 class="font-syne font-extrabold text-2xl sm:text-3xl text-rose-300 mb-2">
+        Reference Number Not Matched
+      </h3>
+      <p class="font-mono text-sm font-bold text-rose-200 bg-rose-950/70 border border-rose-500/40 rounded-xl py-2.5 px-4 mb-4">
+        Transaction ID and TRX ID not matched
+      </p>
+      <div class="rounded-2xl bg-black/45 border border-rose-500/25 p-4 text-left space-y-2 text-sm text-rose-100/90 mb-6">
+        <p class="font-semibold text-white">Payment complete karo aur uski transaction ID / reference number is mein daalo to card purchase ho jayega.</p>
+        <p class="text-xs text-rose-200/80">
+          Entered value: <span id="mismatchEnteredRef" class="font-mono font-bold text-rose-300"></span>
+        </p>
+      </div>
+      <button onclick="closeMismatchModal()" class="w-full py-3.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-syne font-bold text-sm tracking-wide cursor-pointer">
+        Re-enter Transaction ID
+      </button>
     </div>
   </div>
 
@@ -358,7 +358,7 @@
 
       <div id="adminPinScreen">
         <h3 class="font-syne font-bold text-lg text-white mb-1">Admin Lock Panel</h3>
-        <p class="text-xs text-slate-400 mb-4">Enter PIN to manage verified references, history, and GitHub sync.</p>
+        <p class="text-xs text-slate-400 mb-4">Enter PIN to manage flow switch, verified references, history, and GitHub sync.</p>
         <input id="adminPinInput" type="password" placeholder="Enter PIN"
           class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-slate-600/40 text-white font-mono text-sm outline-none mb-3" />
         <p id="adminPinError" class="hidden text-xs text-rose-400 mb-3">Invalid PIN.</p>
@@ -367,6 +367,19 @@
 
       <div id="adminControlsScreen" class="hidden space-y-5">
         <h3 class="font-syne font-bold text-xl text-white">Admin Control Center</h3>
+
+        <!-- Success / Failed Flow ON-OFF Switch -->
+        <div class="p-4 rounded-2xl bg-navy-950/80 border border-slate-700/60 flex items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Flow Mode Switch</div>
+            <div id="flowSwitchLabel" class="text-sm font-semibold text-white mt-0.5">Success Flow ON</div>
+            <div class="text-xs text-slate-400">ON = Success Flow · OFF = Failed Flow</div>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer select-none">
+            <input id="flowToggleSwitch" type="checkbox" onchange="toggleFlowSwitch(this.checked)" class="sr-only peer" checked />
+            <div class="w-14 h-8 bg-rose-600/80 peer-checked:bg-emerald-500 rounded-full transition-colors relative after:content-[''] after:absolute after:top-1 after:left-1 after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:after:translate-x-6"></div>
+          </label>
+        </div>
 
         <!-- Verified Reference Numbers -->
         <div class="p-4 rounded-2xl bg-navy-950/80 border border-slate-700/60 space-y-3">
@@ -415,6 +428,7 @@
     const HISTORY_KEY = 'nexapay_history_v1';
     const REFS_KEY = 'nexapay_verified_refs_v1';
     const GH_KEY = 'nexapay_gh_sync_v1';
+    const FLOW_KEY = 'nexapay_flow_mode_v1';
     const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
     const CARD_GRADIENTS = [
@@ -427,7 +441,6 @@
     ];
     const TIER_NAMES = ['Classic', 'Gold', 'Platinum', 'Signature', 'Infinite', 'World Elite'];
 
-    // Different random card counts per country
     const COUNTRIES = [
       { code: 'FR', name: 'France', flag: '🇫🇷', currency: 'EUR', symbol: '€', count: 105, banks: ['BNP Paribas', 'Crédit Agricole', 'Société Générale'], holders: ['Claire Moreau', 'Lucas Bernard'] },
       { code: 'IT', name: 'Italy', flag: '🇮🇹', currency: 'EUR', symbol: '€', count: 135, banks: ['Intesa Sanpaolo', 'UniCredit', 'Banco BPM'], holders: ['Marco Rossi', 'Giulia Conti'] },
@@ -450,10 +463,18 @@
     let searchQuery = '';
     let visibleCount = PAGE_SIZE;
     let selectedCard = null;
-    let flowMode = 'success';
+    let flowMode = loadFlowMode(); // 'success' | 'failed'
     let showCardNumberInDetail = false;
     let verifiedRefs = loadRefs();
     let historyRecords = loadHistory();
+
+    function loadFlowMode() {
+      const saved = localStorage.getItem(FLOW_KEY);
+      return saved === 'failed' ? 'failed' : 'success';
+    }
+    function saveFlowMode() {
+      localStorage.setItem(FLOW_KEY, flowMode);
+    }
 
     function randomDigits(len) {
       let s = '';
@@ -539,37 +560,14 @@
         document.getElementById('loginView').classList.add('hidden');
         document.getElementById('logoutBtn').classList.remove('hidden');
         document.getElementById('jumpHistoryBtn').classList.remove('hidden');
-        showModeView();
+        document.getElementById('catalogView').classList.remove('hidden');
+        document.getElementById('historySection').classList.remove('hidden');
+        renderCountryDropdown();
+        applyFilters();
+        renderHistoryList();
       } else {
         document.getElementById('loginError').classList.remove('hidden');
       }
-    }
-
-    function showModeView() {
-      document.getElementById('catalogView').classList.add('hidden');
-      document.getElementById('detailView').classList.add('hidden');
-      document.getElementById('modeView').classList.remove('hidden');
-    }
-
-    function selectFlowMode(mode) {
-      flowMode = mode;
-      const badge = document.getElementById('flowBadgeBtn');
-      const dot = document.getElementById('flowBadgeDot');
-      const txt = document.getElementById('flowBadgeText');
-      badge.classList.remove('hidden'); badge.classList.add('inline-flex');
-      if (mode === 'success') {
-        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-emerald-400/30 bg-emerald-500/10 text-emerald-300 cursor-pointer';
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400'; txt.textContent = 'Success Flow';
-      } else {
-        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-rose-400/30 bg-rose-500/10 text-rose-300 cursor-pointer';
-        dot.className = 'w-2 h-2 rounded-full bg-rose-400'; txt.textContent = 'Failed Flow';
-      }
-      document.getElementById('modeView').classList.add('hidden');
-      document.getElementById('catalogView').classList.remove('hidden');
-      document.getElementById('historySection').classList.remove('hidden');
-      renderCountryDropdown();
-      applyFilters();
-      renderHistoryList();
     }
 
     function logout() { location.reload(); }
@@ -677,11 +675,20 @@
       });
     }
 
+    function openMismatchModal(enteredRef) {
+      document.getElementById('mismatchEnteredRef').textContent = enteredRef || '(empty)';
+      document.getElementById('mismatchModal').classList.remove('hidden');
+    }
+    function closeMismatchModal() {
+      document.getElementById('mismatchModal').classList.add('hidden');
+    }
+
     function runVerification() {
       const ref = document.getElementById('txRefInput').value.trim();
       const matched = ref.length > 0 && verifiedRefs.some((r) => r.toLowerCase() === ref.toLowerCase());
       if (!matched) {
         document.getElementById('refMatchError').classList.remove('hidden');
+        openMismatchModal(ref);
         return;
       }
       document.getElementById('refMatchError').classList.add('hidden');
@@ -782,10 +789,23 @@
       document.getElementById('adminModal').classList.remove('hidden');
     }
     function closeAdminModal() { document.getElementById('adminModal').classList.add('hidden'); }
+    function syncFlowSwitchUI() {
+      const isOn = flowMode === 'success';
+      document.getElementById('flowToggleSwitch').checked = isOn;
+      const lbl = document.getElementById('flowSwitchLabel');
+      lbl.textContent = isOn ? 'Success Flow ON' : 'Failed Flow (OFF)';
+      lbl.className = isOn ? 'text-sm font-semibold text-emerald-400 mt-0.5' : 'text-sm font-semibold text-rose-400 mt-0.5';
+    }
+    function toggleFlowSwitch(isChecked) {
+      flowMode = isChecked ? 'success' : 'failed';
+      saveFlowMode();
+      syncFlowSwitchUI();
+    }
     function unlockAdminPanel() {
       if (document.getElementById('adminPinInput').value.trim() === ADMIN_PIN) {
         document.getElementById('adminPinScreen').classList.add('hidden');
         document.getElementById('adminControlsScreen').classList.remove('hidden');
+        syncFlowSwitchUI();
         renderVerifiedRefs();
         const cfg = JSON.parse(localStorage.getItem(GH_KEY) || '{}');
         document.getElementById('ghRepo').value = cfg.repo || '';
