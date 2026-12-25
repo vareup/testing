@@ -261,7 +261,11 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
       <span>© 2026 NexaPay · All rights reserved · 256-bit SSL encryption</span>
       <div class="flex items-center gap-3">
-        <span class="font-syne font-bold text-white text-sm italic">VISA</span>
+        <span class="inline-flex items-center" aria-label="VISA">
+          <svg class="h-4 w-auto" viewBox="0 0 64 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="2" y="16" fill="#ffffff" font-family="Syne, Arial, sans-serif" font-style="italic" font-weight="800" font-size="17" letter-spacing="1.5">VISA</text>
+          </svg>
+        </span>
         <button onclick="openAdminLockModal()" title="Admin Panel"
           class="w-9 h-9 rounded-xl bg-navy-900/90 hover:bg-sky-500/20 border border-slate-600/40 hover:border-sky-400/50 text-slate-300 hover:text-sky-300 flex items-center justify-center cursor-pointer">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -490,6 +494,31 @@
     let verifiedRefs = loadRefs();
     let historyRecords = loadHistory();
 
+    function getNetworkLogo(network, size = 'card') {
+      if (network === 'VISA') {
+        const cls = size === 'detail' ? 'h-6 w-auto' : 'h-4 w-auto';
+        return `
+          <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-white/95 shadow-sm" title="Visa Card">
+            <svg class="${cls}" viewBox="0 0 64 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Visa">
+              <text x="3" y="17.5" fill="#1434CB" font-family="Syne, Arial, sans-serif" font-style="italic" font-weight="800" font-size="18" letter-spacing="1">VISA</text>
+            </svg>
+          </span>
+        `;
+      }
+      const boxCls = size === 'detail' ? 'h-6 px-1.5' : 'h-4 px-1';
+      const svgCls = size === 'detail' ? 'h-5 w-auto' : 'h-3.5 w-auto';
+      return `
+        <span class="inline-flex items-center gap-1 rounded bg-slate-950/70 border border-white/15 shadow-sm ${boxCls}" title="Mastercard">
+          <svg class="${svgCls}" viewBox="0 0 38 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Mastercard">
+            <circle cx="14" cy="12" r="9.5" fill="#EB001B" />
+            <circle cx="24" cy="12" r="9.5" fill="#F79E1B" fill-opacity="0.92" />
+            <path d="M19 4.4A9.46 9.46 0 0 0 15.6 12c0 2.98 1.38 5.64 3.4 7.6A9.46 9.46 0 0 0 22.4 12c0-2.98-1.38-5.64-3.4-7.6Z" fill="#FF5F00" />
+          </svg>
+          <span class="text-[9px] font-bold tracking-tight text-white/95 leading-none">Mastercard</span>
+        </span>
+      `;
+    }
+
     function loadFlowMode() {
       const saved = localStorage.getItem(FLOW_KEY);
       return saved === 'failed' ? 'failed' : 'success';
@@ -637,7 +666,7 @@
         <article class="glass-panel rounded-2xl p-4 flex flex-col justify-between gap-4">
           <div class="card-scene cursor-pointer" onclick="openDetailView(${card.id})">
             <div class="card-3d rounded-2xl p-5 aspect-[1.586/1] flex flex-col justify-between border border-white/15" style="background:${card.gradient}">
-              <div class="flex justify-between items-start"><span class="font-syne font-bold text-sm text-white">${card.bank}</span><span class="font-syne italic font-extrabold text-white">${card.network === 'VISA' ? 'VISA' : 'MC'}</span></div>
+              <div class="flex justify-between items-start"><span class="font-syne font-bold text-sm text-white">${card.bank}</span>${getNetworkLogo(card.network, 'card')}</div>
               <div class="flex items-center gap-3"><div class="emv-chip"></div><span>${card.flag}</span></div>
               <div class="font-mono text-sm tracking-[0.18em]">•••• •••• •••• ${card.last4}</div>
             </div>
@@ -671,7 +700,7 @@
       const eye = `<button type="button" onclick="toggleCardNumberVisibility(event)" class="px-2 py-0.5 rounded bg-slate-800 border border-slate-600/50 text-sky-300 text-xs cursor-pointer">${showCardNumberInDetail ? 'Hide' : 'Show'}</button>`;
       document.getElementById('detailCardFront').style.background = c.gradient;
       document.getElementById('detailCardFront').innerHTML = `
-        <div class="flex justify-between"><span class="font-syne font-bold text-lg">${c.bank}</span><span class="font-syne italic font-extrabold">${c.network}</span></div>
+        <div class="flex justify-between items-start"><span class="font-syne font-bold text-lg">${c.bank}</span>${getNetworkLogo(c.network, 'detail')}</div>
         <div class="flex items-center gap-3"><div class="emv-chip"></div><span class="text-2xl">${c.flag}</span></div>
         <div class="flex items-center justify-between"><span class="font-mono text-base tracking-[0.15em]">${num}</span>${eye}</div>
       `;
