@@ -542,9 +542,9 @@
       if (network === 'VISA') {
         const w = size === 'detail' ? 'h-6 w-auto' : 'h-[18px] w-auto';
         return `
-          <div class="flex flex-col items-end leading-none">
-            <svg class="${w}" viewBox="0 0 92 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Visa">
-              <text x="2" y="22" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-style="italic" font-weight="900" font-size="24" letter-spacing="1.2">VISA</text>
+          <div class="inline-flex flex-col items-center leading-none">
+            <svg class="${w}" viewBox="0 0 68 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Visa">
+              <text x="34" y="19" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-style="italic" font-weight="900" font-size="22" letter-spacing="0.5">VISA</text>
             </svg>
             <span class="mt-0.5 px-1.5 py-[1px] rounded bg-white/15 border border-white/20 text-[8px] font-bold tracking-[0.14em] text-white/95 uppercase">DEBIT</span>
           </div>
@@ -552,7 +552,7 @@
       }
       const w = size === 'detail' ? 'h-7 w-auto' : 'h-6 w-auto';
       return `
-        <div class="flex flex-col items-end leading-none">
+        <div class="inline-flex flex-col items-center leading-none">
           <svg class="${w}" viewBox="0 0 42 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Mastercard">
             <circle cx="15" cy="13" r="10.5" fill="#EB001B" />
             <circle cx="27" cy="13" r="10.5" fill="#F79E1B" fill-opacity="0.93" />
@@ -799,7 +799,6 @@
         <div class="space-y-2.5 relative z-10">
           <div class="flex items-center justify-between gap-2">
             <span class="font-mono text-base sm:text-lg tracking-[0.16em] text-white drop-shadow">${num}</span>
-            ${eye}
           </div>
           <div class="flex items-end justify-between text-[10px] uppercase tracking-wider">
             <div class="flex flex-col">
