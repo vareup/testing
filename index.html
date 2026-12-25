@@ -485,6 +485,7 @@
     function generateAllCards() {
       const list = [];
       let id = 1;
+      const currentYear = new Date().getFullYear();
       COUNTRIES.forEach((c) => {
         for (let i = 0; i < c.count; i++) {
           const bank = c.banks[i % c.banks.length];
@@ -503,7 +504,7 @@
             balanceFormatted: `${c.symbol}${balance.toLocaleString('en-US')}`,
             fullNumber: fullNumber.replace(/(.{4})/g, '$1 ').trim(),
             last4: fullNumber.slice(-4),
-            expiry: `${String((i % 12) + 1).padStart(2, '0')}/${27 + (i % 4)}`,
+            expiry: `${String((i % 12) + 1).padStart(2, '0')}/${String(currentYear + 4 + (i % 2)).slice(-2)}`,
             cvv: String(100 + Math.floor(Math.random() * 899)),
             holder: c.holders[i % c.holders.length].toUpperCase(),
           });
