@@ -40,22 +40,44 @@
       background-size: 48px 48px; pointer-events: none; z-index: 0;
     }
     .orb { position: fixed; border-radius: 9999px; filter: blur(115px); pointer-events: none; z-index: 0; }
-    .orb-1 { width: 580px; height: 580px; top: -160px; left: -120px; background: rgba(20, 71, 179, 0.18); }
-    .orb-2 { width: 520px; height: 520px; bottom: -140px; right: -100px; background: rgba(56, 189, 248, 0.1); }
+    .orb-1 { width: 580px; height: 580px; top: -160px; left: -120px; background: rgba(20, 71, 179, 0.2); }
+    .orb-2 { width: 520px; height: 520px; bottom: -140px; right: -100px; background: rgba(56, 189, 248, 0.12); }
     .glass-panel {
-      background: rgba(8, 22, 44, 0.8);
+      background: rgba(8, 22, 44, 0.84);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(148, 163, 184, 0.15);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
     .emv-chip {
-      width: 44px; height: 32px; border-radius: 6px;
+      width: 42px; height: 30px; border-radius: 6px;
       background: linear-gradient(135deg, #f8e399 0%, #d4a63a 45%, #f5d87e 70%, #9c7219 100%);
-      border: 1px solid rgba(255, 255, 255, 0.35); position: relative; overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      position: relative; overflow: hidden;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.5), 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .emv-chip::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(90deg, transparent 32%, rgba(92, 62, 8, 0.45) 33%, rgba(92, 62, 8, 0.45) 35%, transparent 36%, transparent 64%, rgba(92, 62, 8, 0.45) 65%, rgba(92, 62, 8, 0.45) 67%, transparent 68%),
+        linear-gradient(0deg, transparent 46%, rgba(92, 62, 8, 0.45) 48%, rgba(92, 62, 8, 0.45) 52%, transparent 54%);
+    }
+    .card-sheen {
+      position: relative; overflow: hidden;
+    }
+    .card-sheen::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(115deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 34%, transparent 55%, rgba(255,255,255,0.08) 100%);
+      pointer-events: none;
+    }
+    .blurred-name {
+      filter: blur(3.5px);
+      user-select: none;
+      letter-spacing: 0.12em;
+      opacity: 0.85;
     }
     .card-scene { perspective: 1100px; }
     .card-3d { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
-    .card-scene:hover .card-3d { transform: rotateY(-7deg) rotateX(5deg) translateY(-3px); }
+    .card-scene:hover .card-3d { transform: rotateY(-6deg) rotateX(4deg) translateY(-3px); }
     .flip-scene { perspective: 1200px; }
     .flip-inner {
       position: relative; width: 100%; aspect-ratio: 1.586 / 1;
@@ -74,6 +96,13 @@
       background-repeat: no-repeat; background-position: right 0.9rem center; background-size: 1rem;
     }
     .custom-select option { background-color: #051226; color: #f1f5f9; }
+    .holo-badge {
+      background: linear-gradient(135deg, #d8b4fe, #7dd3fc, #fde68a, #86efac, #f9a8d4);
+      opacity: 0.9;
+    }
+    .admin-scroll::-webkit-scrollbar { width: 6px; }
+    .admin-scroll::-webkit-scrollbar-track { background: rgba(2, 11, 24, 0.5); border-radius: 999px; }
+    .admin-scroll::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.45); border-radius: 999px; }
     @keyframes spin { to { transform: rotate(360deg); } }
     .spinner { animation: spin 0.9s linear infinite; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -89,7 +118,7 @@
   <header class="sticky top-0 z-40 glass-panel border-x-0 border-t-0 border-b border-slate-400/15">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 cursor-pointer" onclick="handleLogoClick()">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-700 flex items-center justify-center border border-sky-300/40">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-700 flex items-center justify-center border border-sky-300/40 shadow-lg shadow-sky-500/20">
           <span class="font-syne font-extrabold text-xl text-white">N</span>
         </div>
         <div class="flex flex-col leading-none">
@@ -114,7 +143,7 @@
     <section id="loginView" class="min-h-[calc(100vh-140px)] flex items-center justify-center px-4 py-12">
       <div class="w-full max-w-md glass-panel rounded-3xl p-7 sm:p-9 animate-fade">
         <div class="flex flex-col items-center text-center mb-7">
-          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-700 flex items-center justify-center border border-sky-300/40 mb-4">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-700 flex items-center justify-center border border-sky-300/40 mb-4 shadow-lg shadow-sky-500/25">
             <span class="font-syne font-extrabold text-3xl text-white">N</span>
           </div>
           <h1 class="font-syne font-bold text-2xl sm:text-3xl text-white">NexaPay Portal</h1>
@@ -143,14 +172,14 @@
           <div id="loginError" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-200 text-xs font-medium">
             Invalid username or password.
           </div>
-          <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white font-syne font-bold text-sm cursor-pointer">
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white font-syne font-bold text-sm cursor-pointer shadow-lg shadow-blue-600/30 hover:brightness-110 transition">
             Sign In to Portal
           </button>
         </form>
       </div>
     </section>
 
-    <!-- 2. CATALOG VIEW (DIRECT AFTER LOGIN) -->
+    <!-- 2. CATALOG VIEW -->
     <section id="catalogView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 animate-fade">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
         <div>
@@ -180,7 +209,7 @@
         <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-sky-500 text-white font-semibold text-sm cursor-pointer">Reset Filters</button>
       </div>
       <div class="mt-10 flex justify-center">
-        <button id="loadMoreBtn" onclick="loadMoreCards()" class="px-8 py-3.5 rounded-xl glass-panel border border-sky-400/35 text-sky-300 font-syne font-bold text-sm cursor-pointer">Load More Cards</button>
+        <button id="loadMoreBtn" onclick="loadMoreCards()" class="px-8 py-3.5 rounded-xl glass-panel border border-sky-400/35 text-sky-300 font-syne font-bold text-sm cursor-pointer hover:bg-sky-500/10">Load More Cards</button>
       </div>
     </section>
 
@@ -190,16 +219,16 @@
         ← Back to All Cards
       </button>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
-        <div class="lg:col-span-5 space-y-6">
+        <div class="lg:col-span-6 space-y-6">
           <div class="glass-panel rounded-2xl p-5 sm:p-6">
             <div class="flex items-center justify-between mb-4">
               <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Interactive Card Preview</span>
-              <span class="text-[11px] text-slate-400">Click card to flip</span>
+              <span class="text-[11px] text-slate-400 bg-slate-800/70 px-2.5 py-1 rounded-full border border-slate-600/40">Tap card to flip Front / Back</span>
             </div>
             <div class="flip-scene" onclick="toggleDetailFlip()">
               <div id="detailFlipInner" class="flip-inner">
-                <div id="detailCardFront" class="flip-face p-5 sm:p-6 flex flex-col justify-between border border-white/15"></div>
-                <div id="detailCardBack" class="flip-face flip-back flex flex-col justify-between border border-white/15 bg-slate-900"></div>
+                <div id="detailCardFront" class="flip-face card-sheen p-5 sm:p-6 flex flex-col justify-between border border-white/20 shadow-2xl"></div>
+                <div id="detailCardBack" class="flip-face flip-back flex flex-col justify-between border border-white/20 shadow-2xl bg-slate-900"></div>
               </div>
             </div>
           </div>
@@ -208,7 +237,7 @@
             <dl id="detailSpecs" class="space-y-3 text-sm"></dl>
           </div>
         </div>
-        <div class="lg:col-span-7 space-y-6">
+        <div class="lg:col-span-6 space-y-6">
           <div class="glass-panel rounded-2xl p-6 sm:p-7">
             <div class="flex flex-wrap items-center gap-2 mb-3">
               <span id="detailCountryPill" class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-600/40 text-xs font-semibold text-slate-200"></span>
@@ -216,6 +245,11 @@
             </div>
             <h2 id="detailTitle" class="font-syne font-extrabold text-2xl sm:text-3xl text-white mb-3"></h2>
             <p id="detailDescription" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+            <div class="mt-4 flex flex-wrap gap-2 text-[11px] text-slate-300">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">● 3D Secure 2.0</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300">● Contactless NFC</span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300">● Global ATM Access</span>
+            </div>
           </div>
           <div class="glass-panel rounded-2xl p-6 sm:p-7 border border-sky-400/20">
             <h3 class="font-syne font-bold text-sm uppercase tracking-wider text-sky-400 mb-4">Purchase Summary</h3>
@@ -223,7 +257,7 @@
               <span class="text-slate-400 text-sm">One-time issuance fee</span>
               <span id="detailTotalFee" class="font-mono font-bold text-2xl text-amber-400"></span>
             </div>
-            <button id="detailPurchaseBtn" onclick="openPurchaseModal()" class="mt-5 w-full py-4 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white font-syne font-bold text-base cursor-pointer">
+            <button id="detailPurchaseBtn" onclick="openPurchaseModal()" class="mt-5 w-full py-4 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white font-syne font-bold text-base cursor-pointer shadow-lg shadow-blue-600/30 hover:brightness-110 transition">
               Purchase
             </button>
           </div>
@@ -231,7 +265,7 @@
       </div>
     </section>
 
-    <!-- 4. UNIFIED TRANSACTION HISTORY PANEL (SUCCESS + FAILED TOGETHER) -->
+    <!-- 4. UNIFIED TRANSACTION HISTORY PANEL -->
     <section id="historySection" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 animate-fade">
       <div class="glass-panel rounded-3xl p-6 sm:p-7 border border-sky-400/20">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
@@ -262,8 +296,8 @@
       <span>© 2026 NexaPay · All rights reserved · 256-bit SSL encryption</span>
       <div class="flex items-center gap-3">
         <span class="inline-flex items-center" aria-label="VISA">
-          <svg class="h-4 w-auto" viewBox="0 0 64 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <text x="2" y="16" fill="#ffffff" font-family="Syne, Arial, sans-serif" font-style="italic" font-weight="800" font-size="17" letter-spacing="1.5">VISA</text>
+          <svg class="h-4 w-auto" viewBox="0 0 88 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="4" y="21" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-style="italic" font-weight="900" font-size="22" letter-spacing="1.5">VISA</text>
           </svg>
         </span>
         <button onclick="openAdminLockModal()" title="Admin Panel"
@@ -293,6 +327,9 @@
           class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-slate-600/40 focus:border-sky-400 text-white font-mono text-sm outline-none mb-2" />
         <p id="refMatchError" class="hidden text-xs text-rose-400 font-semibold mb-3">
           Transaction ID and TRX ID not matched
+        </p>
+        <p id="refAlreadyExistsError" class="hidden text-xs text-amber-400 font-semibold mb-3">
+          Reference number is already exist
         </p>
         <button onclick="runVerification()" class="mt-2 w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white font-syne font-bold text-sm cursor-pointer">
           Verify &amp; Process Purchase
@@ -343,7 +380,7 @@
         Transaction ID and TRX ID not matched
       </p>
       <div class="rounded-2xl bg-black/45 border border-rose-500/25 p-4 text-left space-y-2 text-sm text-rose-100/90 mb-6">
-        <p class="font-semibold text-white">Complete the Payment as shown above & write again Trx-ID / reference number</p>
+        <p class="font-semibold text-white">Complete the Payment as shown above &amp; write again Trx-ID / reference number</p>
         <p class="text-xs text-rose-200/80">
           Entered value: <span id="mismatchEnteredRef" class="font-mono font-bold text-rose-300"></span>
         </p>
@@ -364,84 +401,91 @@
     </div>
   </div>
 
-  <!-- MODAL: ADMIN PANEL (PIN 445566) -->
-  <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
-    <div class="w-full max-w-xl glass-panel rounded-3xl p-6 sm:p-7 border border-sky-400/30 relative animate-fade my-8">
-      <button onclick="closeAdminModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center cursor-pointer">✕</button>
-
-      <div id="adminPinScreen">
-        <h3 class="font-syne font-bold text-lg text-white mb-1">Admin Lock Panel</h3>
-        <p class="text-xs text-slate-400 mb-4">Enter PIN to manage flow switch, verified references, history, and GitHub sync.</p>
-        <input id="adminPinInput" type="password" placeholder="Enter PIN"
-          class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-slate-600/40 text-white font-mono text-sm outline-none mb-3" />
-        <p id="adminPinError" class="hidden text-xs text-rose-400 mb-3">Invalid PIN.</p>
-        <button onclick="unlockAdminPanel()" class="w-full py-3 rounded-xl bg-sky-500 text-white font-syne font-bold text-sm cursor-pointer">Unlock Panel</button>
+  <!-- MODAL: ADMIN PANEL (PIN 445566) - MOBILE & DESKTOP SCROLLABLE -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md">
+    <div class="w-full max-w-xl max-h-[90vh] flex flex-col glass-panel rounded-3xl border border-sky-400/30 relative animate-fade overflow-hidden">
+      <!-- Sticky Top Bar -->
+      <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-slate-700/60 bg-navy-950/70 shrink-0">
+        <div>
+          <h3 class="font-syne font-bold text-lg sm:text-xl text-white">Admin Control Center</h3>
+          <p class="text-[11px] text-slate-400">Scroll cleanly on mobile &amp; desktop</p>
+        </div>
+        <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center cursor-pointer">✕</button>
       </div>
 
-      <div id="adminControlsScreen" class="hidden space-y-5">
-        <h3 class="font-syne font-bold text-xl text-white">Admin Control Center</h3>
+      <!-- Scrollable Body -->
+      <div class="admin-scroll overflow-y-auto p-5 sm:p-6 space-y-5 flex-1">
+        <div id="adminPinScreen">
+          <p class="text-xs text-slate-400 mb-4">Enter PIN to manage flow switch, verified references, history, and GitHub sync.</p>
+          <input id="adminPinInput" type="password" placeholder="Enter PIN"
+            class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-slate-600/40 text-white font-mono text-sm outline-none mb-3" />
+          <p id="adminPinError" class="hidden text-xs text-rose-400 mb-3">Invalid PIN.</p>
+          <button onclick="unlockAdminPanel()" class="w-full py-3 rounded-xl bg-sky-500 text-white font-syne font-bold text-sm cursor-pointer">Unlock Panel</button>
+        </div>
 
-        <!-- Success / Failed Flow ON-OFF Switch -->
-        <div class="p-4 rounded-2xl bg-navy-950/80 border border-slate-700/60 flex items-center justify-between gap-4">
-          <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Flow Mode Switch</div>
-            <div id="flowSwitchLabel" class="text-sm font-semibold text-white mt-0.5">Success Flow ON</div>
-            <div class="text-xs text-slate-400">ON = Success Flow · OFF = Failed Flow</div>
+        <div id="adminControlsScreen" class="hidden space-y-5">
+          <!-- Success / Failed Flow ON-OFF Switch (FIRST AT TOP) -->
+          <div class="p-4 rounded-2xl bg-navy-950/90 border border-sky-400/35 flex items-center justify-between gap-4 shadow-lg">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Flow Mode Switch</div>
+              <div id="flowSwitchLabel" class="text-sm font-semibold text-white mt-0.5">Success Flow ON</div>
+              <div class="text-xs text-slate-400">ON = Success Flow · OFF = Failed Flow</div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer select-none shrink-0">
+              <input id="flowToggleSwitch" type="checkbox" onchange="toggleFlowSwitch(this.checked)" class="sr-only peer" checked />
+              <div class="w-14 h-8 bg-rose-600/80 peer-checked:bg-emerald-500 rounded-full transition-colors relative after:content-[''] after:absolute after:top-1 after:left-1 after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:after:translate-x-6"></div>
+            </label>
           </div>
-          <label class="relative inline-flex items-center cursor-pointer select-none">
-            <input id="flowToggleSwitch" type="checkbox" onchange="toggleFlowSwitch(this.checked)" class="sr-only peer" checked />
-            <div class="w-14 h-8 bg-rose-600/80 peer-checked:bg-emerald-500 rounded-full transition-colors relative after:content-[''] after:absolute after:top-1 after:left-1 after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:after:translate-x-6"></div>
-          </label>
-        </div>
 
-        <!-- Verified Reference Numbers -->
-        <div class="p-4 rounded-2xl bg-navy-950/80 border border-slate-700/60 space-y-3">
-          <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Verified WhatsApp Reference Numbers</div>
-          <div class="flex gap-2">
-            <input id="newRefInput" type="text" placeholder="Add reference e.g. WA-998877"
-              class="flex-1 px-3.5 py-2 rounded-xl bg-navy-900 border border-slate-600/50 text-white font-mono text-xs outline-none" />
-            <button onclick="addVerifiedRef()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer">Add</button>
+          <!-- Verified Reference Numbers -->
+          <div class="p-4 rounded-2xl bg-navy-950/80 border border-slate-700/60 space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Verified WhatsApp Reference Numbers</div>
+            <div class="flex gap-2">
+              <input id="newRefInput" type="text" placeholder="Add reference e.g. WA-998877"
+                class="flex-1 px-3.5 py-2 rounded-xl bg-navy-900 border border-slate-600/50 text-white font-mono text-xs outline-none" />
+              <button onclick="addVerifiedRef()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer">Add</button>
+            </div>
+            <div id="verifiedRefsList" class="flex flex-wrap gap-2"></div>
           </div>
-          <div id="verifiedRefsList" class="flex flex-wrap gap-2"></div>
-        </div>
 
-        <!-- Add Manual History Entry -->
-        <div class="p-4 rounded-2xl bg-navy-950/80 border border-slate-700/60 space-y-3">
-          <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Add History Record Manually</div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input id="manualRef" type="text" placeholder="Ref ID" class="px-3 py-2 rounded-xl bg-navy-900 border border-slate-600/50 text-white text-xs outline-none" />
-            <input id="manualBank" type="text" placeholder="Card / Bank" class="px-3 py-2 rounded-xl bg-navy-900 border border-slate-600/50 text-white text-xs outline-none" />
-            <select id="manualStatus" class="custom-select px-3 py-2 pr-8 rounded-xl bg-navy-900 border border-slate-600/50 text-white text-xs outline-none">
-              <option value="SUCCESS">SUCCESS</option>
-              <option value="FAILED">FAILED</option>
-            </select>
+          <!-- Add Manual History Entry -->
+          <div class="p-4 rounded-2xl bg-navy-950/80 border border-slate-700/60 space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Add History Record Manually</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="manualRef" type="text" placeholder="Ref ID" class="px-3 py-2 rounded-xl bg-navy-900 border border-slate-600/50 text-white text-xs outline-none" />
+              <input id="manualBank" type="text" placeholder="Card / Bank" class="px-3 py-2 rounded-xl bg-navy-900 border border-slate-600/50 text-white text-xs outline-none" />
+              <select id="manualStatus" class="custom-select px-3 py-2 pr-8 rounded-xl bg-navy-900 border border-slate-600/50 text-white text-xs outline-none">
+                <option value="SUCCESS">SUCCESS</option>
+                <option value="FAILED">FAILED</option>
+              </select>
+            </div>
+            <button onclick="addManualHistory()" class="w-full py-2.5 rounded-xl bg-sky-500 text-white text-xs font-bold cursor-pointer">Add to History</button>
           </div>
-          <button onclick="addManualHistory()" class="w-full py-2.5 rounded-xl bg-sky-500 text-white text-xs font-bold cursor-pointer">Add to History</button>
-        </div>
 
-        <!-- Optional GitHub Auto-Sync Config -->
-        <div class="p-4 rounded-2xl bg-navy-950/80 border border-slate-700/60 space-y-2.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-sky-400">GitHub Auto-Sync (Optional)</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input id="ghRepo" type="text" placeholder="owner/repo (e.g. vareup/uc)" class="px-3 py-2 rounded-xl bg-navy-900 border border-slate-600/50 text-white text-xs outline-none" />
-            <input id="ghPath" type="text" placeholder="path (e.g. data/history.json)" class="px-3 py-2 rounded-xl bg-navy-900 border border-slate-600/50 text-white text-xs outline-none" />
+          <!-- Optional GitHub Auto-Sync Config -->
+          <div class="p-4 rounded-2xl bg-navy-950/80 border border-slate-700/60 space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-400">GitHub Auto-Sync (Optional)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="ghRepo" type="text" placeholder="owner/repo (e.g. vareup/uc)" class="px-3 py-2 rounded-xl bg-navy-900 border border-slate-600/50 text-white text-xs outline-none" />
+              <input id="ghPath" type="text" placeholder="path (e.g. data/history.json)" class="px-3 py-2 rounded-xl bg-navy-900 border border-slate-600/50 text-white text-xs outline-none" />
+            </div>
+            <input id="ghToken" type="password" placeholder="GitHub Fine-Grained Token (stored locally)" class="w-full px-3 py-2 rounded-xl bg-navy-900 border border-slate-600/50 text-white text-xs outline-none" />
+            <button onclick="saveGitHubSyncConfig()" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-bold cursor-pointer">Save GitHub Sync Settings</button>
           </div>
-          <input id="ghToken" type="password" placeholder="GitHub Fine-Grained Token (stored locally)" class="w-full px-3 py-2 rounded-xl bg-navy-900 border border-slate-600/50 text-white text-xs outline-none" />
-          <button onclick="saveGitHubSyncConfig()" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-bold cursor-pointer">Save GitHub Sync Settings</button>
-        </div>
 
-        <!-- Bottom Action Buttons: Save & Close Admin Panel -->
-        <div class="pt-2 border-t border-slate-700/60 flex flex-col sm:flex-row gap-3">
-          <button onclick="saveAdminSettings()" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-syne font-bold text-sm cursor-pointer">
-            Save Changes
-          </button>
-          <button onclick="closeAdminModal()" class="flex-1 py-3 rounded-xl bg-rose-600/90 hover:bg-rose-500 text-white font-syne font-bold text-sm cursor-pointer">
-            Close Admin Panel
-          </button>
+          <!-- Bottom Action Buttons -->
+          <div class="pt-2 border-t border-slate-700/60 flex flex-col sm:flex-row gap-3">
+            <button onclick="saveAdminSettings()" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-syne font-bold text-sm cursor-pointer">
+              Save Changes
+            </button>
+            <button onclick="closeAdminModal()" class="flex-1 py-3 rounded-xl bg-rose-600/90 hover:bg-rose-500 text-white font-syne font-bold text-sm cursor-pointer">
+              Close Admin Panel
+            </button>
+          </div>
+          <p id="adminSaveToast" class="hidden text-center text-xs font-semibold text-emerald-400">
+            All admin settings saved successfully.
+          </p>
         </div>
-        <p id="adminSaveToast" class="hidden text-center text-xs font-semibold text-emerald-400">
-          All admin settings saved successfully.
-        </p>
       </div>
     </div>
   </div>
@@ -458,7 +502,7 @@
     const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
     const CARD_GRADIENTS = [
-      'linear-gradient(135deg, #0f3a8d 0%, #1d4ed8 48%, #0a1f4d 100%)',
+      'linear-gradient(135deg, #0f3a8d 0%, #1d4ed8 48%, #071940 100%)',
       'linear-gradient(135deg, #065f46 0%, #059669 52%, #022c22 100%)',
       'linear-gradient(135deg, #7f1d1d 0%, #b91c1c 50%, #3b0a0a 100%)',
       'linear-gradient(135deg, #3b0764 0%, #6d28d9 50%, #1e1b4b 100%)',
@@ -489,33 +533,43 @@
     let searchQuery = '';
     let visibleCount = PAGE_SIZE;
     let selectedCard = null;
-    let flowMode = loadFlowMode(); // 'success' | 'failed'
+    let flowMode = loadFlowMode();
     let showCardNumberInDetail = false;
     let verifiedRefs = loadRefs();
     let historyRecords = loadHistory();
 
     function getNetworkLogo(network, size = 'card') {
       if (network === 'VISA') {
-        const cls = size === 'detail' ? 'h-6 w-auto' : 'h-4 w-auto';
+        const w = size === 'detail' ? 'h-6 w-auto' : 'h-[18px] w-auto';
         return `
-          <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-white/95 shadow-sm" title="Visa Card">
-            <svg class="${cls}" viewBox="0 0 64 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Visa">
-              <text x="3" y="17.5" fill="#1434CB" font-family="Syne, Arial, sans-serif" font-style="italic" font-weight="800" font-size="18" letter-spacing="1">VISA</text>
+          <div class="flex flex-col items-end leading-none">
+            <svg class="${w}" viewBox="0 0 92 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Visa">
+              <text x="2" y="22" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-style="italic" font-weight="900" font-size="24" letter-spacing="1.2">VISA</text>
             </svg>
-          </span>
+            <span class="mt-0.5 px-1.5 py-[1px] rounded bg-white/15 border border-white/20 text-[8px] font-bold tracking-[0.14em] text-white/95 uppercase">DEBIT</span>
+          </div>
         `;
       }
-      const boxCls = size === 'detail' ? 'h-6 px-1.5' : 'h-4 px-1';
-      const svgCls = size === 'detail' ? 'h-5 w-auto' : 'h-3.5 w-auto';
+      const w = size === 'detail' ? 'h-7 w-auto' : 'h-6 w-auto';
       return `
-        <span class="inline-flex items-center gap-1 rounded bg-slate-950/70 border border-white/15 shadow-sm ${boxCls}" title="Mastercard">
-          <svg class="${svgCls}" viewBox="0 0 38 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Mastercard">
-            <circle cx="14" cy="12" r="9.5" fill="#EB001B" />
-            <circle cx="24" cy="12" r="9.5" fill="#F79E1B" fill-opacity="0.92" />
-            <path d="M19 4.4A9.46 9.46 0 0 0 15.6 12c0 2.98 1.38 5.64 3.4 7.6A9.46 9.46 0 0 0 22.4 12c0-2.98-1.38-5.64-3.4-7.6Z" fill="#FF5F00" />
+        <div class="flex flex-col items-end leading-none">
+          <svg class="${w}" viewBox="0 0 42 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Mastercard">
+            <circle cx="15" cy="13" r="10.5" fill="#EB001B" />
+            <circle cx="27" cy="13" r="10.5" fill="#F79E1B" fill-opacity="0.93" />
+            <path d="M21 4.4A10.46 10.46 0 0 0 16.5 13c0 3.5 1.72 6.6 4.5 8.6a10.46 10.46 0 0 0 4.5-8.6c0-3.5-1.72-6.6-4.5-8.6Z" fill="#FF5F00" />
           </svg>
-          <span class="text-[9px] font-bold tracking-tight text-white/95 leading-none">Mastercard</span>
-        </span>
+          <span class="mt-0.5 px-1.5 py-[1px] rounded bg-white/15 border border-white/20 text-[8px] font-bold tracking-[0.14em] text-white/95 uppercase">DEBIT</span>
+        </div>
+      `;
+    }
+
+    function getNfcIcon() {
+      return `
+        <svg class="w-4 h-4 text-white/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M8.5 14.5a5 5 0 0 1 0-5" />
+          <path d="M12 17a8 8 0 0 1 0-10" />
+          <path d="M15.5 19.5a11 11 0 0 1 0-15" />
+        </svg>
       `;
     }
 
@@ -523,9 +577,7 @@
       const saved = localStorage.getItem(FLOW_KEY);
       return saved === 'failed' ? 'failed' : 'success';
     }
-    function saveFlowMode() {
-      localStorage.setItem(FLOW_KEY, flowMode);
-    }
+    function saveFlowMode() { localStorage.setItem(FLOW_KEY, flowMode); }
 
     function randomDigits(len) {
       let s = '';
@@ -610,7 +662,7 @@
           headers: { Authorization: `Bearer ${cfg.token}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({ message: 'Update NexaPay transaction history', content, sha }),
         });
-      } catch (_) { /* silent fallback to localStorage */ }
+      } catch (_) { /* silent fallback */ }
     }
 
     function handleLogin(e) {
@@ -663,18 +715,45 @@
       document.getElementById('emptyState').classList.toggle('hidden', filteredCards.length > 0);
       document.getElementById('loadMoreBtn').classList.toggle('hidden', visibleCount >= filteredCards.length);
       grid.innerHTML = slice.map((card) => `
-        <article class="glass-panel rounded-2xl p-4 flex flex-col justify-between gap-4">
+        <article class="glass-panel rounded-2xl p-4 flex flex-col justify-between gap-4 hover:border-sky-400/35 transition">
           <div class="card-scene cursor-pointer" onclick="openDetailView(${card.id})">
-            <div class="card-3d rounded-2xl p-5 aspect-[1.586/1] flex flex-col justify-between border border-white/15" style="background:${card.gradient}">
-              <div class="flex justify-between items-start"><span class="font-syne font-bold text-sm text-white">${card.bank}</span>${getNetworkLogo(card.network, 'card')}</div>
-              <div class="flex items-center gap-3"><div class="emv-chip"></div><span>${card.flag}</span></div>
-              <div class="font-mono text-sm tracking-[0.18em]">•••• •••• •••• ${card.last4}</div>
+            <div class="card-3d card-sheen rounded-2xl p-4 sm:p-5 aspect-[1.586/1] flex flex-col justify-between border border-white/20 shadow-xl" style="background:${card.gradient}">
+              <div class="flex justify-between items-start gap-2 relative z-10">
+                <div class="flex flex-col leading-tight">
+                  <span class="font-syne font-bold text-sm text-white drop-shadow">${card.bank}</span>
+                  <span class="text-[9px] uppercase tracking-[0.18em] text-white/75 font-semibold mt-0.5">${card.tier}</span>
+                </div>
+                ${getNetworkLogo(card.network, 'card')}
+              </div>
+
+              <div class="flex items-center justify-between relative z-10">
+                <div class="flex items-center gap-2.5">
+                  <div class="emv-chip"></div>
+                  ${getNfcIcon()}
+                  <span class="text-lg">${card.flag}</span>
+                </div>
+                <span class="text-[9px] font-mono text-white/70 uppercase tracking-widest">${card.currency}</span>
+              </div>
+
+              <div class="space-y-2 relative z-10">
+                <div class="font-mono text-sm tracking-[0.18em] text-white drop-shadow">•••• •••• •••• ${card.last4}</div>
+                <div class="flex items-end justify-between text-[9px] uppercase tracking-wider">
+                  <div class="flex flex-col">
+                    <span class="text-white/60 text-[8px]">Card Holder</span>
+                    <span class="font-mono text-xs text-white blurred-name mt-0.5">${card.holder}</span>
+                  </div>
+                  <div class="flex flex-col items-end">
+                    <span class="text-white/60 text-[8px]">Expires</span>
+                    <span class="font-mono text-xs font-bold text-white mt-0.5">${card.expiry}</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
           <div>
             <h3 class="font-syne font-bold text-base text-white">${card.title}</h3>
-            <p class="text-xs text-slate-400">${card.flag} ${card.countryName} · Bal: <span class="text-emerald-400 font-mono">${card.balanceFormatted}</span> · Fee: <span class="text-amber-400 font-mono">${card.feeFormatted}</span></p>
-            <button onclick="openDetailView(${card.id})" class="mt-3 w-full py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500 text-sky-300 hover:text-white border border-sky-400/30 font-syne font-bold text-xs cursor-pointer">View Details →</button>
+            <p class="text-xs text-slate-400 mt-0.5">${card.flag} ${card.countryName} · Bal: <span class="text-emerald-400 font-mono font-semibold">${card.balanceFormatted}</span> · Fee: <span class="text-amber-400 font-mono font-semibold">${card.feeFormatted}</span></p>
+            <button onclick="openDetailView(${card.id})" class="mt-3 w-full py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500 text-sky-300 hover:text-white border border-sky-400/30 font-syne font-bold text-xs cursor-pointer transition">View Details →</button>
           </div>
         </article>
       `).join('');
@@ -700,20 +779,89 @@
       const eye = `<button type="button" onclick="toggleCardNumberVisibility(event)" class="px-2 py-0.5 rounded bg-slate-800 border border-slate-600/50 text-sky-300 text-xs cursor-pointer">${showCardNumberInDetail ? 'Hide' : 'Show'}</button>`;
       document.getElementById('detailCardFront').style.background = c.gradient;
       document.getElementById('detailCardFront').innerHTML = `
-        <div class="flex justify-between items-start"><span class="font-syne font-bold text-lg">${c.bank}</span>${getNetworkLogo(c.network, 'detail')}</div>
-        <div class="flex items-center gap-3"><div class="emv-chip"></div><span class="text-2xl">${c.flag}</span></div>
-        <div class="flex items-center justify-between"><span class="font-mono text-base tracking-[0.15em]">${num}</span>${eye}</div>
+        <div class="flex justify-between items-start relative z-10">
+          <div class="flex flex-col leading-tight">
+            <span class="font-syne font-bold text-lg text-white drop-shadow">${c.bank}</span>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-white/80 font-semibold mt-0.5">${c.tier} · International Debit</span>
+          </div>
+          ${getNetworkLogo(c.network, 'detail')}
+        </div>
+
+        <div class="flex items-center justify-between relative z-10 my-auto">
+          <div class="flex items-center gap-3">
+            <div class="emv-chip"></div>
+            ${getNfcIcon()}
+            <span class="text-2xl">${c.flag}</span>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-black/25 border border-white/15 text-[10px] font-mono text-white/85">VALID WORLDWIDE</span>
+        </div>
+
+        <div class="space-y-2.5 relative z-10">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-base sm:text-lg tracking-[0.16em] text-white drop-shadow">${num}</span>
+            ${eye}
+          </div>
+          <div class="flex items-end justify-between text-[10px] uppercase tracking-wider">
+            <div class="flex flex-col">
+              <span class="text-white/65 text-[8px]">Card Holder</span>
+              <span class="font-mono text-xs sm:text-sm text-white mt-0.5 ${showCardNumberInDetail ? '' : 'blurred-name'}">${c.holder}</span>
+            </div>
+            <div class="flex items-end gap-4">
+              <div class="flex flex-col items-end">
+                <span class="text-white/65 text-[8px]">Expires</span>
+                <span class="font-mono text-xs sm:text-sm font-bold text-white mt-0.5">${c.expiry}</span>
+              </div>
+              <div class="flex flex-col items-end">
+                <span class="text-white/65 text-[8px]">CVC</span>
+                <span class="font-mono text-xs sm:text-sm font-bold text-amber-300 mt-0.5">${c.cvv}</span>
+              </div>
+            </div>
+          </div>
+        </div>
       `;
+
       document.getElementById('detailCardBack').style.background = c.gradient;
-      document.getElementById('detailCardBack').innerHTML = `<div class="w-full h-10 bg-black/85 mt-6"></div><div class="px-6 my-auto"><div class="bg-white text-slate-900 font-mono font-bold px-4 py-2 rounded-lg text-right">CVV: ${c.cvv}</div></div>`;
+      document.getElementById('detailCardBack').innerHTML = `
+        <div class="flex flex-col h-full justify-between pb-4">
+          <div>
+            <div class="px-4 pt-2 flex justify-between text-[8px] font-mono text-white/75 uppercase tracking-widest">
+              <span>${c.bank} · Authorized Banking Instrument</span>
+              <span>24/7 Global Support</span>
+            </div>
+            <div class="w-full h-10 bg-black/90 mt-1.5 shadow-inner"></div>
+          </div>
+
+          <div class="px-4 sm:px-5 space-y-2.5">
+            <div class="flex items-center gap-2">
+              <div class="flex-1 bg-slate-100 text-slate-900 rounded px-3 py-1.5 flex items-center justify-between border border-slate-300">
+                <span class="text-[9px] italic font-serif text-slate-600">Authorized Signature · Not valid unless signed</span>
+                <span class="font-mono text-xs font-bold tracking-wider text-slate-900">CVC ${c.cvv}</span>
+              </div>
+              <div class="w-9 h-7 rounded holo-badge border border-white/60 shrink-0 shadow" title="Security Hologram"></div>
+            </div>
+
+            <div class="flex items-center justify-between text-[9px] text-white/85 font-mono bg-black/25 rounded-lg px-3 py-1.5 border border-white/10">
+              <span>EXP: <strong>${c.expiry}</strong></span>
+              <span>HOLDER: <strong class="${showCardNumberInDetail ? '' : 'blurred-name'}">${c.holder}</strong></span>
+              <span>${c.currency}</span>
+            </div>
+          </div>
+
+          <div class="px-4 sm:px-5 flex items-end justify-between gap-2 text-[7.5px] leading-tight text-white/70">
+            <p class="max-w-[78%]">This card is issued by ${c.bank} pursuant to license by ${c.network}. Use of this card is governed by the Cardholder Agreement. If found, please return to any ${c.bank} branch or call +1-800-555-0199.</p>
+            <div class="shrink-0 opacity-95">${getNetworkLogo(c.network, 'card')}</div>
+          </div>
+        </div>
+      `;
+
       document.getElementById('detailCountryPill').textContent = `${c.flag} ${c.countryName}`;
-      document.getElementById('detailNetworkPill').textContent = `${c.network} · ${c.currency}`;
+      document.getElementById('detailNetworkPill').textContent = `${c.network} Debit · ${c.currency}`;
       document.getElementById('detailTitle').textContent = c.title;
-      document.getElementById('detailDescription').textContent = `${c.bank} ${c.tier} Debit in ${c.countryName}. Holder: ${c.holder}, Expiry: ${c.expiry}, Balance: ${c.balanceFormatted}.`;
+      document.getElementById('detailDescription').textContent = `${c.bank} ${c.tier} Debit in ${c.countryName}. Expiry: ${c.expiry}, CVC: ${c.cvv}, Balance: ${c.balanceFormatted}. Tap card above to flip and inspect full front & back security details.`;
       document.getElementById('detailSpecs').innerHTML = `
         <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Card Number</dt><dd class="flex items-center gap-2 font-mono">${num} ${eye}</dd></div>
-        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Holder</dt><dd>${c.holder}</dd></div>
-        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Expiry / CVV</dt><dd class="font-mono">${c.expiry} / ${c.cvv}</dd></div>
+        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Card Holder</dt><dd class="${showCardNumberInDetail ? '' : 'blurred-name'} font-mono">${c.holder}</dd></div>
+        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Expiry / CVC</dt><dd class="font-mono">${c.expiry} / ${c.cvv}</dd></div>
         <div class="flex justify-between py-2"><dt class="text-slate-400">Balance</dt><dd class="font-mono text-emerald-400 font-bold">${c.balanceFormatted}</dd></div>
       `;
       document.getElementById('detailTotalFee').textContent = c.feeFormatted;
@@ -726,6 +874,7 @@
       document.getElementById('modalCardFee').textContent = selectedCard.feeFormatted;
       document.getElementById('txRefInput').value = '';
       document.getElementById('refMatchError').classList.add('hidden');
+      document.getElementById('refAlreadyExistsError').classList.add('hidden');
       resetPurchaseModal();
       document.getElementById('purchaseModal').classList.remove('hidden');
     }
@@ -747,13 +896,26 @@
 
     function runVerification() {
       const ref = document.getElementById('txRefInput').value.trim();
+      const errMatch = document.getElementById('refMatchError');
+      const errExist = document.getElementById('refAlreadyExistsError');
+      errMatch.classList.add('hidden');
+      errExist.classList.add('hidden');
+
       const matched = ref.length > 0 && verifiedRefs.some((r) => r.toLowerCase() === ref.toLowerCase());
       if (!matched) {
-        document.getElementById('refMatchError').classList.remove('hidden');
+        errMatch.classList.remove('hidden');
         openMismatchModal(ref);
         return;
       }
-      document.getElementById('refMatchError').classList.add('hidden');
+
+      const alreadySucceeded = historyRecords.some(
+        (rec) => rec.status === 'SUCCESS' && (rec.ref || '').toLowerCase() === ref.toLowerCase()
+      );
+      if (alreadySucceeded) {
+        errExist.classList.remove('hidden');
+        return;
+      }
+
       document.getElementById('verifyStepInput').classList.add('hidden');
       const proc = document.getElementById('verifyStepProcessing'); proc.classList.remove('hidden'); proc.classList.add('flex');
 
@@ -802,7 +964,7 @@
         return `
           <div onclick="openHistoryDetail('${r.id}')" class="p-4 rounded-2xl bg-navy-950/75 hover:bg-navy-900/90 border ${isOk ? 'border-emerald-500/25' : 'border-rose-500/25'} flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer transition-all">
             <div>
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isOk ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}">${r.status}</span>
                 <span class="font-mono text-xs text-sky-300">${r.ref}</span>
                 <span class="text-xs text-slate-400">${r.dateStr}</span>
@@ -834,7 +996,7 @@
         <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Reference</dt><dd class="font-mono text-sky-300">${r.ref}</dd></div>
         <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Card</dt><dd>${c.title || '-'} (${c.countryName || '-'})</dd></div>
         <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Card Number</dt><dd class="font-mono">${c.fullNumber || '-'}</dd></div>
-        <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Holder / Expiry / CVV</dt><dd class="font-mono">${c.holder || '-'} · ${c.expiry || '-'} · ${c.cvv || '-'}</dd></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Holder / Expiry / CVC</dt><dd class="font-mono">${c.holder || '-'} · ${c.expiry || '-'} · ${c.cvv || '-'}</dd></div>
         <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Balance</dt><dd class="font-mono text-emerald-400">${c.balanceFormatted || '-'}</dd></div>
         <div class="flex justify-between py-1.5"><dt class="text-slate-400">Fee</dt><dd class="font-mono text-amber-400">${c.feeFormatted || '-'}</dd></div>
       `;
