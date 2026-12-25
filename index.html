@@ -18,11 +18,7 @@
             mono: ['Space Mono', 'monospace'],
           },
           colors: {
-            navy: {
-              950: '#020b18',
-              900: '#051226',
-              800: '#0a1c38',
-            },
+            navy: { 950: '#020b18', 900: '#051226', 800: '#0a1c38' },
           },
         },
       },
@@ -31,64 +27,35 @@
   <style>
     * { box-sizing: border-box; }
     html, body {
-      margin: 0;
-      padding: 0;
-      background-color: #020b18;
-      color: #f1f5f9;
+      margin: 0; padding: 0;
+      background-color: #020b18; color: #f1f5f9;
       font-family: 'DM Sans', sans-serif;
-      overflow-x: hidden;
-      min-height: 100vh;
+      overflow-x: hidden; min-height: 100vh;
     }
     .grid-bg {
       position: fixed; inset: 0;
       background-image:
         linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
         linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
-      background-size: 48px 48px;
-      pointer-events: none; z-index: 0;
+      background-size: 48px 48px; pointer-events: none; z-index: 0;
     }
-    .noise-overlay {
-      position: fixed; inset: 0; opacity: 0.03; pointer-events: none; z-index: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.5px, transparent 0.5px);
-      background-size: 6px 6px;
-    }
-    .orb {
-      position: fixed; border-radius: 9999px; filter: blur(115px); pointer-events: none; z-index: 0;
-    }
+    .orb { position: fixed; border-radius: 9999px; filter: blur(115px); pointer-events: none; z-index: 0; }
     .orb-1 { width: 580px; height: 580px; top: -160px; left: -120px; background: rgba(20, 71, 179, 0.18); }
     .orb-2 { width: 520px; height: 520px; bottom: -140px; right: -100px; background: rgba(56, 189, 248, 0.1); }
-    .orb-3 { width: 420px; height: 420px; top: 40%; left: 55%; background: rgba(20, 71, 179, 0.12); }
-
     .glass-panel {
-      background: rgba(8, 22, 44, 0.78);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(148, 163, 184, 0.14);
+      background: rgba(8, 22, 44, 0.8);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.15);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
     .emv-chip {
       width: 44px; height: 32px; border-radius: 6px;
       background: linear-gradient(135deg, #f8e399 0%, #d4a63a 45%, #f5d87e 70%, #9c7219 100%);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      position: relative; overflow: hidden;
-      box-shadow: inset 0 1px 2px rgba(255,255,255,0.5), 0 2px 6px rgba(0,0,0,0.35);
+      border: 1px solid rgba(255, 255, 255, 0.35); position: relative; overflow: hidden;
     }
-    .emv-chip::before, .emv-chip::after {
-      content: ''; position: absolute; border: 1px solid rgba(90, 62, 10, 0.45);
-    }
-    .emv-chip::before { top: 0; bottom: 0; left: 33%; right: 33%; }
-    .emv-chip::after { left: 0; right: 0; top: 36%; bottom: 36%; }
-
     .card-scene { perspective: 1100px; }
-    .card-3d {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-      transform-style: preserve-3d;
-    }
-    .card-scene:hover .card-3d {
-      transform: rotateY(-8deg) rotateX(6deg) translateY(-4px) scale(1.015);
-      box-shadow: 0 28px 48px -12px rgba(0, 0, 0, 0.65), 0 0 26px rgba(56, 189, 248, 0.18);
-    }
-
+    .card-3d { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
+    .card-scene:hover .card-3d { transform: rotateY(-7deg) rotateX(5deg) translateY(-3px); }
     .flip-scene { perspective: 1200px; }
     .flip-inner {
       position: relative; width: 100%; aspect-ratio: 1.586 / 1;
@@ -101,122 +68,84 @@
       border-radius: 1.15rem; overflow: hidden;
     }
     .flip-back { transform: rotateY(180deg); }
-
-    .card-shine {
-      position: absolute; inset: 0;
-      background: linear-gradient(125deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.03) 38%, transparent 55%, rgba(255,255,255,0.08) 100%);
-      pointer-events: none;
-    }
-
-    /* Styled select dropdown */
     .custom-select {
-      appearance: none;
-      -webkit-appearance: none;
+      appearance: none; -webkit-appearance: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 0.9rem center;
-      background-size: 1rem;
+      background-repeat: no-repeat; background-position: right 0.9rem center; background-size: 1rem;
     }
-    .custom-select option {
-      background-color: #051226;
-      color: #f1f5f9;
-      padding: 8px;
-    }
-
+    .custom-select option { background-color: #051226; color: #f1f5f9; }
     @keyframes spin { to { transform: rotate(360deg); } }
     .spinner { animation: spin 0.9s linear infinite; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade { animation: fadeIn 0.35s ease forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade { animation: fadeIn 0.3s ease forwards; }
   </style>
 </head>
-<body class="relative flex flex-col min-h-screen text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
-
+<body class="relative flex flex-col min-h-screen text-slate-100 antialiased">
   <div class="grid-bg"></div>
-  <div class="noise-overlay"></div>
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
 
   <!-- HEADER -->
   <header class="sticky top-0 z-40 glass-panel border-x-0 border-t-0 border-b border-slate-400/15">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 cursor-pointer" onclick="handleLogoClick()">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-700 flex items-center justify-center shadow-[0_0_20px_rgba(56,189,248,0.45)] border border-sky-300/40">
-          <span class="font-syne font-extrabold text-xl text-white tracking-tight">N</span>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-700 flex items-center justify-center border border-sky-300/40">
+          <span class="font-syne font-extrabold text-xl text-white">N</span>
         </div>
         <div class="flex flex-col leading-none">
-          <span class="font-syne font-bold text-lg sm:text-xl tracking-tight text-white">Nexa<span class="text-sky-400">Pay</span></span>
+          <span class="font-syne font-bold text-lg sm:text-xl text-white">Nexa<span class="text-sky-400">Pay</span></span>
           <span class="text-[10px] uppercase tracking-[0.2em] text-sky-400/90 font-semibold mt-0.5">Banking System</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-2.5 sm:gap-3">
-        <!-- Active Flow Badge (Visible after mode selected) -->
-        <button id="flowBadgeBtn" onclick="showModeView()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="flowBadgeBtn" onclick="showModeView()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer">
           <span id="flowBadgeDot" class="w-2 h-2 rounded-full"></span>
           <span id="flowBadgeText"></span>
         </button>
-
-        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 text-xs font-medium">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-          <span class="hidden sm:inline">SSL Secured</span>
-          <span class="sm:hidden">SSL</span>
-        </div>
-
-        <button id="logoutBtn" onclick="logout()" class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-800/80 hover:bg-rose-500/20 border border-slate-500/30 hover:border-rose-400/40 text-slate-200 hover:text-rose-200 text-xs font-semibold transition-all cursor-pointer">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-            <polyline points="16 17 21 12 16 7"></polyline>
-            <line x1="21" y1="12" x2="9" y2="12"></line>
-          </svg>
-          <span>Logout</span>
+        <button id="jumpHistoryBtn" onclick="scrollToHistory()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-500/10 hover:bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-semibold cursor-pointer">
+          History (<span id="headerHistoryCount">0</span>)
+        </button>
+        <button id="logoutBtn" onclick="logout()" class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-800/80 hover:bg-rose-500/20 border border-slate-500/30 text-slate-200 text-xs font-semibold cursor-pointer">
+          Logout
         </button>
       </div>
     </div>
   </header>
 
   <main class="relative z-10 flex-1 w-full">
-
     <!-- 1. LOGIN VIEW -->
     <section id="loginView" class="min-h-[calc(100vh-140px)] flex items-center justify-center px-4 py-12">
-      <div class="w-full max-w-md glass-panel rounded-3xl p-7 sm:p-9 animate-fade border border-slate-400/20">
+      <div class="w-full max-w-md glass-panel rounded-3xl p-7 sm:p-9 animate-fade">
         <div class="flex flex-col items-center text-center mb-7">
-          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-700 flex items-center justify-center shadow-[0_0_30px_rgba(56,189,248,0.45)] border border-sky-300/40 mb-4">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-700 flex items-center justify-center border border-sky-300/40 mb-4">
             <span class="font-syne font-extrabold text-3xl text-white">N</span>
           </div>
-          <h1 class="font-syne font-bold text-2xl sm:text-3xl text-white tracking-tight">NexaPay Portal</h1>
-          <p class="text-slate-400 text-sm mt-1.5">Sign in with your authorized credentials to access global debit card issuance.</p>
+          <h1 class="font-syne font-bold text-2xl sm:text-3xl text-white">NexaPay Portal</h1>
+          <p class="text-slate-400 text-sm mt-1.5">Sign in with authorized credentials to access global debit card issuance.</p>
         </div>
-
         <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
           <div>
             <label for="loginUsername" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Username</label>
-            <input id="loginUsername" type="text" autocomplete="username" required placeholder="Enter username"
-              class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-slate-600/40 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 text-white placeholder-slate-500 text-sm outline-none transition-all" />
+            <input id="loginUsername" type="text" required placeholder="Enter username"
+              class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-slate-600/40 focus:border-sky-400 text-white text-sm outline-none" />
           </div>
           <div>
             <label for="loginPassword" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Password</label>
-            <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Enter password"
-              class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-slate-600/40 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 text-white placeholder-slate-500 text-sm outline-none transition-all" />
+            <input id="loginPassword" type="password" required placeholder="Enter password"
+              class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-slate-600/40 focus:border-sky-400 text-white text-sm outline-none" />
           </div>
-          <div id="loginError" class="hidden items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-200 text-xs font-medium">
-            <span>Invalid username or password. Please verify your credentials.</span>
+          <div id="loginError" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-200 text-xs font-medium">
+            Invalid username or password.
           </div>
-          <button type="submit"
-            class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:via-blue-500 hover:to-indigo-500 text-white font-syne font-bold text-sm tracking-wide shadow-[0_10px_25px_rgba(37,99,235,0.4)] transition-all cursor-pointer mt-2">
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white font-syne font-bold text-sm cursor-pointer">
             Sign In to Portal
           </button>
         </form>
       </div>
     </section>
 
-    <!-- 2. SIMULATION MODE SELECTOR (SUCCESS / FAILED FLOW) -->
+    <!-- 2. FLOW SELECTOR -->
     <section id="modeView" class="hidden min-h-[calc(100vh-140px)] flex flex-col items-center justify-center px-4 py-14 animate-fade">
       <div class="text-center max-w-2xl mb-10">
         <div class="inline-flex items-center gap-2 bg-navy-900/80 border border-sky-400/20 rounded-full px-4 py-1.5 mb-5 text-xs text-slate-300">
@@ -224,43 +153,22 @@
           Choose your portal flow mode
         </div>
         <h1 class="font-syne font-extrabold text-4xl sm:text-5xl text-white leading-tight mb-4">
-          NexaPay Card Portal<br />
-          <span class="bg-gradient-to-r from-blue-400 to-sky-300 bg-clip-text text-transparent">Flow Controller</span>
+          NexaPay Card Portal <span class="bg-gradient-to-r from-blue-400 to-sky-300 bg-clip-text text-transparent">Flow Controller</span>
         </h1>
-        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
-          Select a flow below to simulate the full card purchasing experience. Your choice determines the final transaction outcome.
+        <p class="text-slate-400 text-sm sm:text-base">
+          Select Success Flow or Failed Flow. Both outcomes are recorded together in the unified Transaction History panel.
         </p>
       </div>
-
-      <div class="flex flex-col sm:flex-row gap-5 w-full max-w-xl mb-12">
-        <!-- SUCCESS FLOW CARD -->
-        <button onclick="selectFlowMode('success')"
-          class="flex-1 group relative overflow-hidden rounded-2xl border border-emerald-500/25 bg-navy-900/85 p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-emerald-400/50 hover:shadow-[0_20px_50px_rgba(16,185,129,0.22)] cursor-pointer">
-          <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center mb-4">
-            <svg class="w-6 h-6 text-emerald-400" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-            </svg>
-          </div>
+      <div class="flex flex-col sm:flex-row gap-5 w-full max-w-xl">
+        <button onclick="selectFlowMode('success')" class="flex-1 rounded-2xl border border-emerald-500/25 bg-navy-900/85 p-6 text-left hover:border-emerald-400/50 transition-all cursor-pointer">
           <h3 class="font-syne font-bold text-lg text-white mb-1.5">Success Flow</h3>
-          <p class="text-sm text-slate-400 leading-relaxed">Simulate a successful card purchase with payment confirmation.</p>
-          <div class="mt-4 inline-flex items-center gap-1.5 text-emerald-400 text-xs font-syne font-bold uppercase tracking-wider group-hover:gap-2.5 transition-all">
-            Start simulation <span>→</span>
-          </div>
+          <p class="text-sm text-slate-400">Requires a verified reference number set in Admin Panel to approve issuance.</p>
+          <div class="mt-4 text-emerald-400 text-xs font-syne font-bold uppercase">Start simulation →</div>
         </button>
-
-        <!-- FAILED FLOW CARD -->
-        <button onclick="selectFlowMode('failed')"
-          class="flex-1 group relative overflow-hidden rounded-2xl border border-rose-500/25 bg-navy-900/85 p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-rose-400/50 hover:shadow-[0_20px_50px_rgba(244,63,94,0.22)] cursor-pointer">
-          <div class="w-12 h-12 rounded-xl bg-rose-500/15 border border-rose-400/25 flex items-center justify-center mb-4">
-            <svg class="w-6 h-6 text-rose-400" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
-            </svg>
-          </div>
+        <button onclick="selectFlowMode('failed')" class="flex-1 rounded-2xl border border-rose-500/25 bg-navy-900/85 p-6 text-left hover:border-rose-400/50 transition-all cursor-pointer">
           <h3 class="font-syne font-bold text-lg text-white mb-1.5">Failed Flow</h3>
-          <p class="text-sm text-slate-400 leading-relaxed">Simulate a declined transaction to see the failure state.</p>
-          <div class="mt-4 inline-flex items-center gap-1.5 text-rose-400 text-xs font-syne font-bold uppercase tracking-wider group-hover:gap-2.5 transition-all">
-            Start simulation <span>→</span>
-          </div>
+          <p class="text-sm text-slate-400">Simulates a declined state and advises selecting a higher payment tier.</p>
+          <div class="mt-4 text-rose-400 text-xs font-syne font-bold uppercase">Start simulation →</div>
         </button>
       </div>
     </section>
@@ -271,81 +179,40 @@
         <div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 text-xs font-semibold mb-3">
             <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
-            <span id="totalCardsBadge">1,365 Active Cards Across 13 Regions</span>
+            <span id="totalCardsBadge">Active Cards Across 13 Regions</span>
           </div>
-          <h1 class="font-syne font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
-            Global Debit Cards
-          </h1>
-          <p class="text-slate-400 text-sm mt-1.5 max-w-2xl">
-            Select a country from the dropdown filter below to explore available cards, local currencies, and instant issuance tiers.
-          </p>
+          <h1 class="font-syne font-extrabold text-3xl sm:text-4xl text-white">Global Debit Cards</h1>
+          <p class="text-slate-400 text-sm mt-1.5">Random per-country inventory, EUR pricing for EU, and USD starting at $160 / $2,600 up to 8,800 / 60,000+.</p>
         </div>
       </div>
 
-      <!-- Search + COUNTRY DROPDOWN FILTER -->
       <div class="glass-panel rounded-2xl p-4 sm:p-5 mb-8">
         <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-          <!-- Country Dropdown Filter -->
-          <div class="relative w-full sm:w-72">
-            <label for="countrySelect" class="sr-only">Filter by Country</label>
-            <select id="countrySelect" onchange="handleCountryDropdownChange()"
-              class="custom-select w-full px-4 py-3 pr-10 rounded-xl bg-navy-950/90 border border-sky-400/35 focus:border-sky-400 text-white text-sm font-semibold outline-none transition-all cursor-pointer">
-              <!-- Populated by JS -->
-            </select>
-          </div>
-
-          <!-- Search Input -->
+          <select id="countrySelect" onchange="handleCountryDropdownChange()" class="custom-select w-full sm:w-72 px-4 py-3 pr-10 rounded-xl bg-navy-950/90 border border-sky-400/35 text-white text-sm font-semibold outline-none cursor-pointer"></select>
           <div class="relative flex-1 max-w-md">
-            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-            </span>
             <input id="searchInput" type="text" oninput="handleSearch()" placeholder="Search bank name or card title..."
-              class="w-full pl-10 pr-4 py-3 rounded-xl bg-navy-950/80 border border-slate-600/40 focus:border-sky-400 text-white placeholder-slate-500 text-sm outline-none transition-all" />
+              class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-slate-600/40 focus:border-sky-400 text-white text-sm outline-none" />
           </div>
-
-          <div class="text-xs text-slate-400 font-mono shrink-0 text-right">
-            <span id="showingCountText">Showing 24 of 1,365 cards</span>
-          </div>
+          <div id="showingCountText" class="text-xs text-slate-400 font-mono shrink-0 text-right"></div>
         </div>
       </div>
 
-      <!-- Cards Grid -->
       <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
-      <!-- Empty State -->
       <div id="emptyState" class="hidden glass-panel rounded-2xl p-12 text-center my-8">
         <p class="font-syne font-bold text-xl text-white mb-2">No matching cards found</p>
-        <p class="text-slate-400 text-sm mb-5">Try another country or clear your search query.</p>
-        <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-semibold text-sm transition-all cursor-pointer">
-          Reset Filters
-        </button>
+        <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-sky-500 text-white font-semibold text-sm cursor-pointer">Reset Filters</button>
       </div>
-
-      <!-- Load More -->
       <div class="mt-10 flex justify-center">
-        <button id="loadMoreBtn" onclick="loadMoreCards()"
-          class="px-8 py-3.5 rounded-xl glass-panel hover:bg-sky-500/20 border border-sky-400/35 text-sky-300 hover:text-white font-syne font-bold text-sm tracking-wide transition-all cursor-pointer">
-          Load More Cards
-        </button>
+        <button id="loadMoreBtn" onclick="loadMoreCards()" class="px-8 py-3.5 rounded-xl glass-panel border border-sky-400/35 text-sky-300 font-syne font-bold text-sm cursor-pointer">Load More Cards</button>
       </div>
     </section>
 
-    <!-- 4. CARD DETAIL VIEW -->
+    <!-- 4. DETAIL VIEW -->
     <section id="detailView" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 animate-fade">
-      <button onclick="showCatalog()"
-        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl glass-panel hover:border-sky-400/40 text-slate-300 hover:text-white text-sm font-semibold mb-7 transition-all cursor-pointer">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="19" y1="12" x2="5" y2="12"></line>
-          <polyline points="12 19 5 12 12 5"></polyline>
-        </svg>
-        <span>Back to All Cards</span>
+      <button onclick="showCatalog()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl glass-panel text-slate-300 hover:text-white text-sm font-semibold mb-7 cursor-pointer">
+        ← Back to All Cards
       </button>
-
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
-        <!-- Left: 3D Flip Card + Specs -->
         <div class="lg:col-span-5 space-y-6">
           <div class="glass-panel rounded-2xl p-5 sm:p-6">
             <div class="flex items-center justify-between mb-4">
@@ -354,19 +221,16 @@
             </div>
             <div class="flip-scene" onclick="toggleDetailFlip()">
               <div id="detailFlipInner" class="flip-inner">
-                <div id="detailCardFront" class="flip-face p-5 sm:p-6 flex flex-col justify-between shadow-2xl border border-white/15"></div>
-                <div id="detailCardBack" class="flip-face flip-back flex flex-col justify-between shadow-2xl border border-white/15 bg-slate-900"></div>
+                <div id="detailCardFront" class="flip-face p-5 sm:p-6 flex flex-col justify-between border border-white/15"></div>
+                <div id="detailCardBack" class="flip-face flip-back flex flex-col justify-between border border-white/15 bg-slate-900"></div>
               </div>
             </div>
           </div>
-
           <div class="glass-panel rounded-2xl p-6">
             <h3 class="font-syne font-bold text-sm uppercase tracking-wider text-sky-400 mb-4">Card Specifications</h3>
             <dl id="detailSpecs" class="space-y-3 text-sm"></dl>
           </div>
         </div>
-
-        <!-- Right: About + Benefits + Purchase Summary -->
         <div class="lg:col-span-7 space-y-6">
           <div class="glass-panel rounded-2xl p-6 sm:p-7">
             <div class="flex flex-wrap items-center gap-2 mb-3">
@@ -376,34 +240,13 @@
             <h2 id="detailTitle" class="font-syne font-extrabold text-2xl sm:text-3xl text-white mb-3"></h2>
             <p id="detailDescription" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
           </div>
-
-          <div class="glass-panel rounded-2xl p-6 sm:p-7">
-            <h3 class="font-syne font-bold text-lg text-white mb-4">Included Benefits</h3>
-            <div id="detailBenefits" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm"></div>
-          </div>
-
           <div class="glass-panel rounded-2xl p-6 sm:p-7 border border-sky-400/20">
             <h3 class="font-syne font-bold text-sm uppercase tracking-wider text-sky-400 mb-4">Purchase Summary</h3>
-            <div class="space-y-3 text-sm pb-4 border-b border-slate-700/60">
-              <div class="flex items-center justify-between">
-                <span class="text-slate-400">One-time issuance fee</span>
-                <span id="detailFeeLine" class="font-mono font-bold text-white"></span>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="text-slate-400">Processing &amp; digital activation</span>
-                <span class="font-semibold text-emerald-400">Free</span>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="text-slate-400">Global courier delivery</span>
-                <span class="font-semibold text-emerald-400">Free</span>
-              </div>
-            </div>
-            <div class="flex items-center justify-between py-4">
-              <span class="font-syne font-bold text-base text-white">Total Due</span>
+            <div class="flex items-center justify-between py-3 border-b border-slate-700/60">
+              <span class="text-slate-400 text-sm">One-time issuance fee</span>
               <span id="detailTotalFee" class="font-mono font-bold text-2xl text-amber-400"></span>
             </div>
-            <button id="detailPurchaseBtn" onclick="openPurchaseModal()"
-              class="w-full py-4 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:via-blue-500 hover:to-indigo-500 text-white font-syne font-bold text-base tracking-wide shadow-[0_12px_30px_rgba(37,99,235,0.45)] transition-all cursor-pointer">
+            <button id="detailPurchaseBtn" onclick="openPurchaseModal()" class="mt-5 w-full py-4 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white font-syne font-bold text-base cursor-pointer">
               Purchase
             </button>
           </div>
@@ -411,26 +254,39 @@
       </div>
     </section>
 
+    <!-- 5. UNIFIED TRANSACTION HISTORY PANEL (SUCCESS + FAILED TOGETHER) -->
+    <section id="historySection" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 animate-fade">
+      <div class="glass-panel rounded-3xl p-6 sm:p-7 border border-sky-400/20">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-sky-400">Unified Audit Trail</span>
+            <h2 class="font-syne font-extrabold text-2xl sm:text-3xl text-white mt-1">Transaction History</h2>
+            <p class="text-xs text-slate-400 mt-1">Success &amp; Failed records in one place · 30-day local persistence + optional GitHub sync. Click any entry for full card details.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="historyFilterStatus" onchange="renderHistoryList()" class="custom-select px-3.5 py-2 pr-9 rounded-xl bg-navy-950/90 border border-slate-600/50 text-xs font-semibold text-white outline-none cursor-pointer">
+              <option value="ALL">All Statuses</option>
+              <option value="SUCCESS">Success Only</option>
+              <option value="FAILED">Failed Only</option>
+            </select>
+            <input id="historySearchInput" type="text" oninput="renderHistoryList()" placeholder="Filter ref, bank, country..."
+              class="px-3.5 py-2 rounded-xl bg-navy-950/80 border border-slate-600/50 text-xs text-white outline-none" />
+          </div>
+        </div>
+
+        <div id="historyList" class="space-y-3"></div>
+      </div>
+    </section>
   </main>
 
-  <!-- FOOTER WITH HIDDEN ADMIN LOCK ICON -->
+  <!-- FOOTER WITH BOTTOM LOCK ICON -->
   <footer class="relative z-10 glass-panel border-x-0 border-b-0 border-t border-slate-400/15 mt-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-      <span>© 2025 NexaPay · All rights reserved · 256-bit SSL encryption</span>
-      <div class="flex items-center gap-4">
-        <a href="javascript:void(0)" class="hover:text-sky-300 transition-colors">Privacy</a>
-        <a href="javascript:void(0)" class="hover:text-sky-300 transition-colors">Terms</a>
-        <a href="javascript:void(0)" class="hover:text-sky-300 transition-colors">Support</a>
-        <a href="javascript:void(0)" class="hover:text-sky-300 transition-colors">Security</a>
-      </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <span>© 2026 NexaPay · All rights reserved · 256-bit SSL encryption</span>
       <div class="flex items-center gap-3">
-        <div class="flex items-center gap-1.5 font-syne font-bold tracking-wider text-slate-300">
-          <span class="text-[10px] uppercase text-slate-500 font-sans font-normal">Powered by</span>
-          <span class="text-white text-sm italic">VISA</span>
-        </div>
-        <!-- BOTTOM LOCK ICON FOR ADMIN PANEL -->
+        <span class="font-syne font-bold text-white text-sm italic">VISA</span>
         <button onclick="openAdminLockModal()" title="Admin Panel"
-          class="w-8 h-8 rounded-lg bg-navy-900/90 hover:bg-sky-500/20 border border-slate-600/40 hover:border-sky-400/50 text-slate-400 hover:text-sky-300 flex items-center justify-center transition-all cursor-pointer">
+          class="w-9 h-9 rounded-xl bg-navy-900/90 hover:bg-sky-500/20 border border-slate-600/40 hover:border-sky-400/50 text-slate-300 hover:text-sky-300 flex items-center justify-center cursor-pointer">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
@@ -440,166 +296,126 @@
     </div>
   </footer>
 
-  <!-- MODAL: PAYMENT & VERIFICATION -->
+  <!-- MODAL: PURCHASE & VERIFICATION -->
   <div id="purchaseModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md">
     <div class="w-full max-w-md glass-panel rounded-3xl p-6 sm:p-7 border border-slate-400/25 relative animate-fade">
-      <button onclick="closePurchaseModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">✕</button>
-
+      <button onclick="closePurchaseModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center cursor-pointer">✕</button>
       <div id="verifyStepInput">
-        <div class="flex items-center gap-3 mb-4">
-          <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            </svg>
-          </div>
-          <div>
-            <h3 class="font-syne font-bold text-lg text-white">Payment Verification</h3>
-            <p id="modalCardSubtitle" class="text-xs text-slate-400"></p>
-          </div>
-        </div>
-
-        <div class="p-3.5 rounded-xl bg-navy-950/75 border border-slate-700/60 flex items-center justify-between mb-5">
+        <h3 class="font-syne font-bold text-lg text-white">Payment Verification</h3>
+        <p id="modalCardSubtitle" class="text-xs text-slate-400 mb-4"></p>
+        <div class="p-3.5 rounded-xl bg-navy-950/75 border border-slate-700/60 flex items-center justify-between mb-4">
           <span class="text-xs text-slate-400">Issuance Amount</span>
           <span id="modalCardFee" class="font-mono font-bold text-lg text-amber-400"></span>
         </div>
-
-        <label for="txRefInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Transaction ID / Reference</label>
-        <input id="txRefInput" type="text" placeholder="e.g. NXP-2026-884920"
-          class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-slate-600/40 focus:border-sky-400 text-white font-mono text-sm placeholder-slate-500 outline-none mb-5" />
-
-        <button onclick="runVerification()"
-          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:via-blue-500 hover:to-indigo-500 text-white font-syne font-bold text-sm transition-all cursor-pointer">
-          Confirm &amp; Verify Payment
+        <label for="txRefInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">WhatsApp Reference Number</label>
+        <input id="txRefInput" type="text" placeholder="Enter verified reference number"
+          class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-slate-600/40 focus:border-sky-400 text-white font-mono text-sm outline-none mb-2" />
+        <p id="refMatchError" class="hidden text-xs text-rose-400 font-medium mb-3">
+          Reference mismatch! Enter the exact verified reference number configured in the Admin Panel.
+        </p>
+        <button onclick="runVerification()" class="mt-2 w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white font-syne font-bold text-sm cursor-pointer">
+          Verify &amp; Process Purchase
         </button>
       </div>
 
       <div id="verifyStepProcessing" class="hidden py-10 flex-col items-center text-center">
         <div class="w-12 h-12 rounded-full border-4 border-sky-500/20 border-t-sky-400 spinner mb-4"></div>
-        <h3 class="font-syne font-bold text-lg text-white">Verifying Settlement...</h3>
-        <p class="text-xs text-slate-400 mt-1.5">Contacting NexaPay clearing gateway over SSL</p>
+        <h3 class="font-syne font-bold text-lg text-white">Checking Reference &amp; Flow...</h3>
       </div>
 
       <div id="verifyStepSuccess" class="hidden py-4 flex-col items-center text-center">
-        <div class="w-14 h-14 rounded-full bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-400 mb-4">
-          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
-        </div>
-        <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold mb-2">Successful · Verified</span>
+        <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold mb-2">Verified · Match Confirmed</span>
         <h3 class="font-syne font-bold text-xl text-white">Card Issuance Approved</h3>
-        <p class="text-xs text-slate-400 mt-2 max-w-xs leading-relaxed">
-          Reference <span id="successTxRef" class="font-mono text-emerald-300"></span> has been verified successfully.
-        </p>
-        <button onclick="closePurchaseModal()" class="mt-6 w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-all cursor-pointer">
-          Done
-        </button>
+        <p class="text-xs text-slate-400 mt-2">Reference <span id="successTxRef" class="font-mono text-emerald-300"></span> matched and saved to history.</p>
+        <button onclick="closePurchaseModal()" class="mt-6 w-full py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm cursor-pointer">Done</button>
       </div>
 
       <div id="verifyStepFailed" class="hidden py-4 flex-col items-center text-center">
-        <div class="w-14 h-14 rounded-full bg-rose-500/15 border border-rose-400/40 flex items-center justify-center text-rose-400 mb-4">
-          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </div>
         <span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-300 text-xs font-semibold mb-2">Failed · Declined</span>
         <h3 class="font-syne font-bold text-xl text-white">Transaction Declined</h3>
-        <p class="text-xs text-slate-400 mt-2 max-w-xs leading-relaxed">
-          Reference <span id="failedTxRef" class="font-mono text-rose-300"></span> could not be confirmed. Please check and retry.
+        <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+          Reference <span id="failedTxRef" class="font-mono text-rose-300"></span> could not complete in Failed Flow. Please select a higher payment tier or switch to Success Flow with a verified reference.
         </p>
-        <button onclick="resetPurchaseModal()" class="mt-6 w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm transition-all cursor-pointer">
-          Retry Verification
-        </button>
+        <button onclick="resetPurchaseModal()" class="mt-6 w-full py-3 rounded-xl bg-rose-600 text-white font-semibold text-sm cursor-pointer">Retry</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: HIDDEN ADMIN PANEL (PROTECTED BY BOTTOM LOCK ICON) -->
-  <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-    <div class="w-full max-w-md glass-panel rounded-3xl p-6 sm:p-7 border border-sky-400/30 relative animate-fade">
-      <button onclick="closeAdminModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">✕</button>
+  <!-- MODAL: HISTORY DETAIL INSPECTOR -->
+  <div id="historyDetailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="w-full max-w-lg glass-panel rounded-3xl p-6 border border-sky-400/30 relative animate-fade">
+      <button onclick="closeHistoryDetail()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center cursor-pointer">✕</button>
+      <h3 class="font-syne font-bold text-xl text-white mb-1">Purchase &amp; Card Details</h3>
+      <p class="text-xs text-slate-400 mb-4">Complete audit record for this transaction.</p>
+      <dl id="historyDetailBody" class="space-y-2.5 text-sm"></dl>
+    </div>
+  </div>
 
-      <!-- PIN Unlock Screen -->
+  <!-- MODAL: ADMIN PANEL (PIN 445566) -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+    <div class="w-full max-w-xl glass-panel rounded-3xl p-6 sm:p-7 border border-sky-400/30 relative animate-fade my-8">
+      <button onclick="closeAdminModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center cursor-pointer">✕</button>
+
       <div id="adminPinScreen">
-        <div class="flex items-center gap-3 mb-4">
-          <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
-          </div>
-          <div>
-            <h3 class="font-syne font-bold text-lg text-white">Admin Lock Panel</h3>
-            <p class="text-xs text-slate-400">Enter PIN to customize cards &amp; flow</p>
-          </div>
-        </div>
-        <input id="adminPinInput" type="password" placeholder="Enter PIN (4560)"
-          class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-slate-600/40 focus:border-sky-400 text-white font-mono text-sm outline-none mb-3" />
-        <p id="adminPinError" class="hidden text-xs text-rose-400 mb-3">Incorrect PIN. Try again.</p>
-        <button onclick="unlockAdminPanel()" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-syne font-bold text-sm cursor-pointer">
-          Unlock Panel
-        </button>
+        <h3 class="font-syne font-bold text-lg text-white mb-1">Admin Lock Panel</h3>
+        <p class="text-xs text-slate-400 mb-4">Enter PIN to manage verified references, history, and GitHub sync.</p>
+        <input id="adminPinInput" type="password" placeholder="Enter PIN"
+          class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-slate-600/40 text-white font-mono text-sm outline-none mb-3" />
+        <p id="adminPinError" class="hidden text-xs text-rose-400 mb-3">Invalid PIN.</p>
+        <button onclick="unlockAdminPanel()" class="w-full py-3 rounded-xl bg-sky-500 text-white font-syne font-bold text-sm cursor-pointer">Unlock Panel</button>
       </div>
 
-      <!-- Admin Controls Screen -->
-      <div id="adminControlsScreen" class="hidden space-y-4">
-        <h3 class="font-syne font-bold text-xl text-white">Admin Settings</h3>
-        <p class="text-xs text-slate-400">Customize card numbers, CVV, holder name, and default flow outcome.</p>
+      <div id="adminControlsScreen" class="hidden space-y-5">
+        <h3 class="font-syne font-bold text-xl text-white">Admin Control Center</h3>
 
-        <!-- Flow Outcome Toggle -->
-        <div class="p-3 rounded-xl bg-navy-950/80 border border-slate-700/60">
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Purchase Flow Outcome</label>
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="setFlowModeFromAdmin('success')" id="adminFlowSuccessBtn" class="py-2 rounded-lg text-xs font-bold border cursor-pointer">Success Flow</button>
-            <button onclick="setFlowModeFromAdmin('failed')" id="adminFlowFailedBtn" class="py-2 rounded-lg text-xs font-bold border cursor-pointer">Failed Flow</button>
+        <!-- Verified Reference Numbers -->
+        <div class="p-4 rounded-2xl bg-navy-950/80 border border-slate-700/60 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Verified WhatsApp Reference Numbers</div>
+          <div class="flex gap-2">
+            <input id="newRefInput" type="text" placeholder="Add reference e.g. WA-998877"
+              class="flex-1 px-3.5 py-2 rounded-xl bg-navy-900 border border-slate-600/50 text-white font-mono text-xs outline-none" />
+            <button onclick="addVerifiedRef()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer">Add</button>
           </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Cardholder Name</label>
-          <input id="customHolder" type="text" placeholder="e.g. ALEXANDRE LAURENT"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950/80 border border-slate-600/40 focus:border-sky-400 text-white text-sm outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Full 16-Digit Card Number</label>
-          <input id="customFullNumber" type="text" maxlength="19" placeholder="4532 8910 2345 6789"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950/80 border border-slate-600/40 focus:border-sky-400 text-white font-mono text-sm outline-none" />
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">3-Digit CVV</label>
-            <input id="customCvv" type="text" maxlength="3" placeholder="842"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950/80 border border-slate-600/40 focus:border-sky-400 text-white font-mono text-sm outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Expiry (MM/YY)</label>
-            <input id="customExpiry" type="text" maxlength="5" placeholder="09/29"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950/80 border border-slate-600/40 focus:border-sky-400 text-white font-mono text-sm outline-none" />
-          </div>
+          <div id="verifiedRefsList" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <div class="flex items-center gap-3 pt-2">
-          <button onclick="applyCustomization()" class="flex-1 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-syne font-bold text-sm cursor-pointer">
-            Save Changes
-          </button>
-          <button onclick="resetCustomization()" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm cursor-pointer">
-            Reset
-          </button>
+        <!-- Add Manual History Entry -->
+        <div class="p-4 rounded-2xl bg-navy-950/80 border border-slate-700/60 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Add History Record Manually</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="manualRef" type="text" placeholder="Ref ID" class="px-3 py-2 rounded-xl bg-navy-900 border border-slate-600/50 text-white text-xs outline-none" />
+            <input id="manualBank" type="text" placeholder="Card / Bank" class="px-3 py-2 rounded-xl bg-navy-900 border border-slate-600/50 text-white text-xs outline-none" />
+            <select id="manualStatus" class="custom-select px-3 py-2 pr-8 rounded-xl bg-navy-900 border border-slate-600/50 text-white text-xs outline-none">
+              <option value="SUCCESS">SUCCESS</option>
+              <option value="FAILED">FAILED</option>
+            </select>
+          </div>
+          <button onclick="addManualHistory()" class="w-full py-2.5 rounded-xl bg-sky-500 text-white text-xs font-bold cursor-pointer">Add to History</button>
+        </div>
+
+        <!-- Optional GitHub Auto-Sync Config -->
+        <div class="p-4 rounded-2xl bg-navy-950/80 border border-slate-700/60 space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-sky-400">GitHub Auto-Sync (Optional)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="ghRepo" type="text" placeholder="owner/repo (e.g. vareup/uc)" class="px-3 py-2 rounded-xl bg-navy-900 border border-slate-600/50 text-white text-xs outline-none" />
+            <input id="ghPath" type="text" placeholder="path (e.g. data/history.json)" class="px-3 py-2 rounded-xl bg-navy-900 border border-slate-600/50 text-white text-xs outline-none" />
+          </div>
+          <input id="ghToken" type="password" placeholder="GitHub Fine-Grained Token (stored locally)" class="w-full px-3 py-2 rounded-xl bg-navy-900 border border-slate-600/50 text-white text-xs outline-none" />
+          <button onclick="saveGitHubSyncConfig()" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-bold cursor-pointer">Save GitHub Sync Settings</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // CONFIG & DATA
-    // =========================================================================
     const AUTH_USER = 'admin';
     const AUTH_PASS = 'Nexa@456';
-    const ADMIN_PIN = '4560';
-
-    const CARDS_PER_COUNTRY = 105;
+    const ADMIN_PIN = '445566';
     const PAGE_SIZE = 24;
+    const HISTORY_KEY = 'nexapay_history_v1';
+    const REFS_KEY = 'nexapay_verified_refs_v1';
+    const GH_KEY = 'nexapay_gh_sync_v1';
+    const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
     const CARD_GRADIENTS = [
       'linear-gradient(135deg, #0f3a8d 0%, #1d4ed8 48%, #0a1f4d 100%)',
@@ -608,50 +424,36 @@
       'linear-gradient(135deg, #3b0764 0%, #6d28d9 50%, #1e1b4b 100%)',
       'linear-gradient(135deg, #0e4a5e 0%, #0284c7 50%, #082f49 100%)',
       'linear-gradient(135deg, #78350f 0%, #b45309 50%, #291505 100%)',
-      'linear-gradient(135deg, #1e293b 0%, #334155 50%, #020617 100%)',
     ];
+    const TIER_NAMES = ['Classic', 'Gold', 'Platinum', 'Signature', 'Infinite', 'World Elite'];
 
-    const TIER_NAMES = [
-      'Classic', 'Gold', 'Platinum', 'Signature', 'Infinite', 'World Elite', 'Select', 'Private'
-    ];
-
+    // Different random card counts per country
     const COUNTRIES = [
-      { code: 'FR', name: 'France', flag: '🇫🇷', currency: 'EUR', symbol: '€', banks: ['BNP Paribas', 'Crédit Agricole', 'Société Générale', 'La Banque Postale', 'BPCE', 'Crédit Mutuel', 'LCL'], holders: ['Claire Moreau', 'Lucas Bernard', 'Camille Laurent', 'Julien Lefebvre'] },
-      { code: 'IT', name: 'Italy', flag: '🇮🇹', currency: 'EUR', symbol: '€', banks: ['Intesa Sanpaolo', 'UniCredit', 'Banco BPM', 'BPER Banca', 'Monte dei Paschi', 'Mediobanca'], holders: ['Marco Rossi', 'Giulia Conti', 'Matteo Ferrari', 'Sofia Romano'] },
-      { code: 'DE', name: 'Germany', flag: '🇩🇪', currency: 'EUR', symbol: '€', banks: ['Deutsche Bank', 'Commerzbank', 'DZ Bank', 'KfW', 'HypoVereinsbank', 'N26', 'Sparkasse'], holders: ['Lukas Weber', 'Hannah Meyer', 'Jonas Schmidt', 'Mia Wagner'] },
-      { code: 'ES', name: 'Spain', flag: '🇪🇸', currency: 'EUR', symbol: '€', banks: ['Banco Santander', 'BBVA', 'CaixaBank', 'Sabadell', 'Bankinter', 'Abanca'], holders: ['Carlos García', 'Lucía Martínez', 'Javier López', 'Elena Sánchez'] },
-      { code: 'GB', name: 'UK / England', flag: '🇬🇧', currency: 'GBP', symbol: '£', banks: ['Lloyds Bank', 'Barclays', 'HSBC UK', 'NatWest', 'Standard Chartered', 'Monzo', 'Revolut'], holders: ['Oliver Bennett', 'Amelia Wright', 'George Hughes', 'Charlotte Ward'] },
-      { code: 'US', name: 'USA', flag: '🇺🇸', currency: 'USD', symbol: '$', banks: ['JPMorgan Chase', 'Bank of America', 'Wells Fargo', 'Citibank', 'Capital One', 'US Bank', 'PNC Bank'], holders: ['Daniel Carter', 'Olivia Brooks', 'Ethan Mitchell', 'Sophia Turner'] },
-      { code: 'CA', name: 'Canada', flag: '🇨🇦', currency: 'CAD', symbol: 'C$', banks: ['RBC Royal Bank', 'TD Canada Trust', 'Scotiabank', 'BMO', 'CIBC', 'National Bank'], holders: ['Liam Tremblay', 'Chloe Bouchard', 'Noah Roy', 'Emma Gagnon'] },
-      { code: 'AU', name: 'Australia', flag: '🇦🇺', currency: 'AUD', symbol: 'A$', banks: ['Commonwealth Bank', 'Westpac', 'ANZ Bank', 'NAB', 'Macquarie Bank', 'Bendigo Bank'], holders: ['Jack Wilson', 'Isla Campbell', 'William Clarke', 'Grace Kelly'] },
-      { code: 'AE', name: 'UAE', flag: '🇦🇪', currency: 'AED', symbol: 'AED ', banks: ['Emirates NBD', 'First Abu Dhabi Bank', 'ADCB', 'Mashreq Bank', 'Dubai Islamic Bank', 'RAKBANK'], holders: ['Omar Al Maktoum', 'Fatima Al Suwaidi', 'Khalid Al Mansoori', 'Maryam Al Zaabi'] },
-      { code: 'SA', name: 'Saudi Arabia', flag: '🇸🇦', currency: 'SAR', symbol: 'SAR ', banks: ['Al Rajhi Bank', 'Saudi National Bank', 'Riyad Bank', 'Banque Saudi Fransi', 'SABB', 'Alinma Bank'], holders: ['Faisal Al Saud', 'Noura Al Qahtani', 'Salman Al Harbi', 'Layla Al Otaibi'] },
-      { code: 'QA', name: 'Qatar', flag: '🇶🇦', currency: 'QAR', symbol: 'QAR ', banks: ['QNB', 'Qatar Islamic Bank', 'Commercial Bank of Qatar', 'Doha Bank', 'Masraf Al Rayan'], holders: ['Hamad Al Thani', 'Aisha Al Kuwari', 'Yousef Al Sulaiti', 'Mona Al Mahmoud'] },
-      { code: 'KW', name: 'Kuwait', flag: '🇰🇼', currency: 'KWD', symbol: 'KWD ', banks: ['NBK', 'Kuwait Finance House', 'Boubyan Bank', 'Gulf Bank', 'Burgan Bank'], holders: ['Nasser Al Sabah', 'Hessa Al Mutairi', 'Fahad Al Anzi', 'Dalal Al Rashidi'] },
-      { code: 'BH', name: 'Bahrain', flag: '🇧🇭', currency: 'BHD', symbol: 'BHD ', banks: ['National Bank of Bahrain', 'BBK', 'Ahli United Bank', 'Al Salam Bank', 'BisB'], holders: ['Isa Al Khalifa', 'Zainab Al Doseri', 'Rashid Al Jalahma', 'Sara Al Arrayed'] }
+      { code: 'FR', name: 'France', flag: '🇫🇷', currency: 'EUR', symbol: '€', count: 105, banks: ['BNP Paribas', 'Crédit Agricole', 'Société Générale'], holders: ['Claire Moreau', 'Lucas Bernard'] },
+      { code: 'IT', name: 'Italy', flag: '🇮🇹', currency: 'EUR', symbol: '€', count: 135, banks: ['Intesa Sanpaolo', 'UniCredit', 'Banco BPM'], holders: ['Marco Rossi', 'Giulia Conti'] },
+      { code: 'DE', name: 'Germany', flag: '🇩🇪', currency: 'EUR', symbol: '€', count: 220, banks: ['Deutsche Bank', 'Commerzbank', 'N26'], holders: ['Lukas Weber', 'Hannah Meyer'] },
+      { code: 'ES', name: 'Spain', flag: '🇪🇸', currency: 'EUR', symbol: '€', count: 118, banks: ['Banco Santander', 'BBVA', 'CaixaBank'], holders: ['Carlos García', 'Lucía Martínez'] },
+      { code: 'GB', name: 'UK / England', flag: '🇬🇧', currency: 'GBP', symbol: '£', count: 164, banks: ['Lloyds Bank', 'Barclays', 'HSBC UK'], holders: ['Oliver Bennett', 'Amelia Wright'] },
+      { code: 'US', name: 'USA', flag: '🇺🇸', currency: 'USD', symbol: '$', count: 192, banks: ['JPMorgan Chase', 'Bank of America', 'Wells Fargo'], holders: ['Daniel Carter', 'Olivia Brooks'] },
+      { code: 'CA', name: 'Canada', flag: '🇨🇦', currency: 'CAD', symbol: 'C$', count: 127, banks: ['RBC Royal Bank', 'TD Canada Trust', 'Scotiabank'], holders: ['Liam Tremblay', 'Chloe Bouchard'] },
+      { code: 'AU', name: 'Australia', flag: '🇦🇺', currency: 'AUD', symbol: 'A$', count: 148, banks: ['Commonwealth Bank', 'Westpac', 'ANZ Bank'], holders: ['Jack Wilson', 'Isla Campbell'] },
+      { code: 'AE', name: 'UAE', flag: '🇦🇪', currency: 'AED', symbol: 'AED ', count: 176, banks: ['Emirates NBD', 'FAB', 'ADCB'], holders: ['Omar Al Maktoum', 'Fatima Al Suwaidi'] },
+      { code: 'SA', name: 'Saudi Arabia', flag: '🇸🇦', currency: 'SAR', symbol: 'SAR ', count: 153, banks: ['Al Rajhi Bank', 'SNB', 'Riyad Bank'], holders: ['Faisal Al Saud', 'Noura Al Qahtani'] },
+      { code: 'QA', name: 'Qatar', flag: '🇶🇦', currency: 'QAR', symbol: 'QAR ', count: 112, banks: ['QNB', 'QIB', 'Doha Bank'], holders: ['Hamad Al Thani', 'Aisha Al Kuwari'] },
+      { code: 'KW', name: 'Kuwait', flag: '🇰🇼', currency: 'KWD', symbol: 'KWD ', count: 129, banks: ['NBK', 'KFH', 'Boubyan Bank'], holders: ['Nasser Al Sabah', 'Hessa Al Mutairi'] },
+      { code: 'BH', name: 'Bahrain', flag: '🇧🇭', currency: 'BHD', symbol: 'BHD ', count: 109, banks: ['NBB', 'BBK', 'Ahli United Bank'], holders: ['Isa Al Khalifa', 'Zainab Al Doseri'] },
     ];
 
-    const ALL_BENEFITS = [
-      'Zero FX markup worldwide',
-      'Instant digital wallet ready',
-      '24/7 concierge support',
-      'Contactless NFC enabled',
-      'ATM fee reimbursement',
-      'Real-time spend alerts',
-      'EMV chip fraud shield',
-      'Apple Pay & Google Pay'
-    ];
-
-    // State
     let allCards = [];
     let filteredCards = [];
     let activeCountry = 'ALL';
     let searchQuery = '';
     let visibleCount = PAGE_SIZE;
     let selectedCard = null;
-    let flowMode = 'success'; // 'success' | 'failed'
+    let flowMode = 'success';
     let showCardNumberInDetail = false;
-    let customOverrides = { holder: '', fullNumber: '', cvv: '', expiry: '' };
+    let verifiedRefs = loadRefs();
+    let historyRecords = loadHistory();
 
     function randomDigits(len) {
       let s = '';
@@ -659,103 +461,87 @@
       return s;
     }
 
-    function generateCardNumber(network) {
-      const prefix = network === 'VISA' ? '4' : '5';
-      const raw = prefix + randomDigits(15);
-      return raw.replace(/(.{4})/g, '$1 ').trim();
-    }
-
-    // Generate 105 cards per country with Fee 160..8800 and Balance 2600..60000+
     function generateAllCards() {
-      const generated = [];
-      let idCounter = 1;
-
-      COUNTRIES.forEach((country) => {
-        for (let i = 0; i < CARDS_PER_COUNTRY; i++) {
-          const bank = country.banks[i % country.banks.length];
+      const list = [];
+      let id = 1;
+      COUNTRIES.forEach((c) => {
+        for (let i = 0; i < c.count; i++) {
+          const bank = c.banks[i % c.banks.length];
           const tier = TIER_NAMES[i % TIER_NAMES.length];
           const network = i % 3 === 0 ? 'Mastercard' : 'VISA';
-          const gradient = CARD_GRADIENTS[(i + country.code.charCodeAt(0)) % CARD_GRADIENTS.length];
-
-          // Exact examples for first two cards, then smooth random scaling up to 8800 fee / 60000+ balance
-          let fee;
-          let rawBalance;
-          if (i === 0) {
-            fee = 160;
-            rawBalance = 2600;
-          } else if (i === 1) {
-            fee = 220;
-            rawBalance = 3200 + Math.floor(Math.random() * 600);
-          } else if (i === CARDS_PER_COUNTRY - 1) {
-            fee = 8800;
-            rawBalance = 60500 + Math.floor(Math.random() * 4500);
-          } else {
-            const ratio = i / (CARDS_PER_COUNTRY - 1);
-            fee = Math.round((220 + ratio * (8800 - 220)) / 10) * 10;
-            if (fee > 8800) fee = 8800;
-            // Balance scales smoothly from ~3,200 up to 60,000+ at 8,800
-            rawBalance = Math.round(3200 + Math.pow(ratio, 1.35) * (62000 - 3200) + Math.floor(Math.random() * 1200));
-            if (fee >= 8800 && rawBalance < 60000) rawBalance = 60000 + Math.floor(Math.random() * 2500);
-          }
-
-          const fullNumber = generateCardNumber(network);
-          const last4 = fullNumber.slice(-4);
-          const expMonth = String(((i + idCounter) % 12) + 1).padStart(2, '0');
-          const expYear = String(27 + (i % 4));
-          const cvv = String(100 + Math.floor(Math.random() * 899));
-          const holder = country.holders[i % country.holders.length].toUpperCase();
-
-          generated.push({
-            id: idCounter++,
-            countryCode: country.code,
-            countryName: country.name,
-            flag: country.flag,
-            currency: country.currency,
-            symbol: country.symbol,
-            bank,
-            tier,
-            title: `${bank} ${tier} Debit`,
-            network,
-            gradient,
-            fee,
-            feeFormatted: `${country.symbol}${fee.toLocaleString('en-US')}`,
-            balanceFormatted: `${country.symbol}${rawBalance.toLocaleString('en-US')}`,
-            fullNumber,
-            last4,
-            expiry: `${expMonth}/${expYear}`,
-            cvv,
-            holder,
-            benefits: [
-              ALL_BENEFITS[i % ALL_BENEFITS.length],
-              ALL_BENEFITS[(i + 2) % ALL_BENEFITS.length],
-              ALL_BENEFITS[(i + 4) % ALL_BENEFITS.length],
-            ]
+          const ratio = i / Math.max(1, c.count - 1);
+          let fee = i === 0 ? 160 : i === c.count - 1 ? 8800 : Math.min(8800, Math.round((220 + ratio * 8580) / 10) * 10);
+          let balance = i === 0 ? 2600 : fee >= 8800 ? 60500 + Math.floor(Math.random() * 4500) : Math.round(3200 + Math.pow(ratio, 1.35) * 58800);
+          const fullNumber = (network === 'VISA' ? '4' : '5') + randomDigits(15);
+          list.push({
+            id: id++,
+            countryCode: c.code, countryName: c.name, flag: c.flag, currency: c.currency, symbol: c.symbol,
+            bank, tier, title: `${bank} ${tier} Debit`, network,
+            gradient: CARD_GRADIENTS[(id + c.code.charCodeAt(0)) % CARD_GRADIENTS.length],
+            fee, feeFormatted: `${c.symbol}${fee.toLocaleString('en-US')}`,
+            balanceFormatted: `${c.symbol}${balance.toLocaleString('en-US')}`,
+            fullNumber: fullNumber.replace(/(.{4})/g, '$1 ').trim(),
+            last4: fullNumber.slice(-4),
+            expiry: `${String((i % 12) + 1).padStart(2, '0')}/${27 + (i % 4)}`,
+            cvv: String(100 + Math.floor(Math.random() * 899)),
+            holder: c.holders[i % c.holders.length].toUpperCase(),
           });
         }
       });
-
-      allCards = generated;
-      filteredCards = [...allCards];
+      allCards = list;
+      filteredCards = [...list];
+      document.getElementById('totalCardsBadge').textContent = `${list.length.toLocaleString()} Active Cards Across 13 Regions`;
     }
 
-    // =========================================================================
-    // AUTH & FLOW NAVIGATION
-    // =========================================================================
+    function loadRefs() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(REFS_KEY));
+        return Array.isArray(raw) && raw.length ? raw : ['WA-NEXA-777', 'REF-2026-888'];
+      } catch { return ['WA-NEXA-777']; }
+    }
+    function saveRefs() { localStorage.setItem(REFS_KEY, JSON.stringify(verifiedRefs)); }
+
+    function loadHistory() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+        const cutoff = Date.now() - THIRTY_DAYS_MS;
+        return raw.filter((r) => (r.ts || Date.now()) >= cutoff);
+      } catch { return []; }
+    }
+    function saveHistory() {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(historyRecords));
+      syncHistoryToGitHubIfConfigured();
+    }
+
+    async function syncHistoryToGitHubIfConfigured() {
+      try {
+        const cfg = JSON.parse(localStorage.getItem(GH_KEY) || 'null');
+        if (!cfg || !cfg.repo || !cfg.path || !cfg.token) return;
+        const apiUrl = `https://api.github.com/repos/${cfg.repo}/contents/${cfg.path}`;
+        const existing = await fetch(apiUrl, { headers: { Authorization: `Bearer ${cfg.token}` } });
+        let sha = undefined;
+        if (existing.ok) { const j = await existing.json(); sha = j.sha; }
+        const content = btoa(unescape(encodeURIComponent(JSON.stringify(historyRecords, null, 2))));
+        await fetch(apiUrl, {
+          method: 'PUT',
+          headers: { Authorization: `Bearer ${cfg.token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: 'Update NexaPay transaction history', content, sha }),
+        });
+      } catch (_) { /* silent fallback to localStorage */ }
+    }
+
     function handleLogin(e) {
       e.preventDefault();
-      const user = document.getElementById('loginUsername').value.trim();
-      const pass = document.getElementById('loginPassword').value;
-      const errEl = document.getElementById('loginError');
-
-      if (user === AUTH_USER && pass === AUTH_PASS) {
-        errEl.classList.add('hidden');
+      const u = document.getElementById('loginUsername').value.trim();
+      const p = document.getElementById('loginPassword').value;
+      if (u === AUTH_USER && p === AUTH_PASS) {
+        document.getElementById('loginError').classList.add('hidden');
         document.getElementById('loginView').classList.add('hidden');
         document.getElementById('logoutBtn').classList.remove('hidden');
-        document.getElementById('logoutBtn').classList.add('inline-flex');
+        document.getElementById('jumpHistoryBtn').classList.remove('hidden');
         showModeView();
       } else {
-        errEl.classList.remove('hidden');
-        errEl.classList.add('flex');
+        document.getElementById('loginError').classList.remove('hidden');
       }
     }
 
@@ -763,387 +549,231 @@
       document.getElementById('catalogView').classList.add('hidden');
       document.getElementById('detailView').classList.add('hidden');
       document.getElementById('modeView').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function selectFlowMode(mode) {
       flowMode = mode;
-      updateFlowBadge();
-      document.getElementById('modeView').classList.add('hidden');
-      document.getElementById('catalogView').classList.remove('hidden');
-      renderCountryDropdown();
-      applyFilters();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function updateFlowBadge() {
-      const btn = document.getElementById('flowBadgeBtn');
+      const badge = document.getElementById('flowBadgeBtn');
       const dot = document.getElementById('flowBadgeDot');
       const txt = document.getElementById('flowBadgeText');
-      btn.classList.remove('hidden');
-      btn.classList.add('inline-flex');
-      if (flowMode === 'success') {
-        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-emerald-400/30 bg-emerald-500/10 text-emerald-300 cursor-pointer';
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        txt.textContent = 'Success Flow';
+      badge.classList.remove('hidden'); badge.classList.add('inline-flex');
+      if (mode === 'success') {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-emerald-400/30 bg-emerald-500/10 text-emerald-300 cursor-pointer';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400'; txt.textContent = 'Success Flow';
       } else {
-        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-rose-400/30 bg-rose-500/10 text-rose-300 cursor-pointer';
-        dot.className = 'w-2 h-2 rounded-full bg-rose-400';
-        txt.textContent = 'Failed Flow';
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-rose-400/30 bg-rose-500/10 text-rose-300 cursor-pointer';
+        dot.className = 'w-2 h-2 rounded-full bg-rose-400'; txt.textContent = 'Failed Flow';
       }
-    }
-
-    function logout() {
-      document.getElementById('detailView').classList.add('hidden');
-      document.getElementById('catalogView').classList.add('hidden');
       document.getElementById('modeView').classList.add('hidden');
-      document.getElementById('loginView').classList.remove('hidden');
-      document.getElementById('logoutBtn').classList.add('hidden');
-      document.getElementById('flowBadgeBtn').classList.add('hidden');
-      document.getElementById('loginForm').reset();
+      document.getElementById('catalogView').classList.remove('hidden');
+      document.getElementById('historySection').classList.remove('hidden');
+      renderCountryDropdown();
+      applyFilters();
+      renderHistoryList();
     }
 
-    function handleLogoClick() {
-      if (document.getElementById('loginView').classList.contains('hidden')) {
-        showCatalog();
-      }
-    }
+    function logout() { location.reload(); }
+    function handleLogoClick() { if (!document.getElementById('catalogView').classList.contains('hidden')) window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function scrollToHistory() { document.getElementById('historySection').scrollIntoView({ behavior: 'smooth' }); }
 
-    // =========================================================================
-    // DROPDOWN FILTER & SEARCH
-    // =========================================================================
     function renderCountryDropdown() {
-      const select = document.getElementById('countrySelect');
-      let html = `<option value="ALL">🌍 All Countries (${allCards.length.toLocaleString()} cards)</option>`;
-      COUNTRIES.forEach((c) => {
-        html += `<option value="${c.code}">${c.flag} ${c.name} — ${c.currency} (${CARDS_PER_COUNTRY})</option>`;
-      });
-      select.innerHTML = html;
-      select.value = activeCountry;
+      const sel = document.getElementById('countrySelect');
+      sel.innerHTML = `<option value="ALL">🌍 All Countries (${allCards.length.toLocaleString()})</option>` +
+        COUNTRIES.map((c) => `<option value="${c.code}">${c.flag} ${c.name} (${c.count})</option>`).join('');
+      sel.value = activeCountry;
     }
 
-    function handleCountryDropdownChange() {
-      activeCountry = document.getElementById('countrySelect').value;
-      visibleCount = PAGE_SIZE;
-      applyFilters();
-    }
-
-    function handleSearch() {
-      searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
-      visibleCount = PAGE_SIZE;
-      applyFilters();
-    }
-
-    function resetFilters() {
-      activeCountry = 'ALL';
-      searchQuery = '';
-      document.getElementById('countrySelect').value = 'ALL';
-      document.getElementById('searchInput').value = '';
-      visibleCount = PAGE_SIZE;
-      applyFilters();
-    }
+    function handleCountryDropdownChange() { activeCountry = document.getElementById('countrySelect').value; visibleCount = PAGE_SIZE; applyFilters(); }
+    function handleSearch() { searchQuery = document.getElementById('searchInput').value.trim().toLowerCase(); visibleCount = PAGE_SIZE; applyFilters(); }
+    function resetFilters() { activeCountry = 'ALL'; searchQuery = ''; document.getElementById('searchInput').value = ''; renderCountryDropdown(); applyFilters(); }
+    function loadMoreCards() { visibleCount += PAGE_SIZE; renderCardsGrid(); }
 
     function applyFilters() {
-      filteredCards = allCards.filter((card) => {
-        const matchCountry = activeCountry === 'ALL' || card.countryCode === activeCountry;
-        const matchSearch =
-          !searchQuery ||
-          card.bank.toLowerCase().includes(searchQuery) ||
-          card.title.toLowerCase().includes(searchQuery) ||
-          card.countryName.toLowerCase().includes(searchQuery);
-        return matchCountry && matchSearch;
-      });
+      filteredCards = allCards.filter((c) =>
+        (activeCountry === 'ALL' || c.countryCode === activeCountry) &&
+        (!searchQuery || c.title.toLowerCase().includes(searchQuery) || c.countryName.toLowerCase().includes(searchQuery))
+      );
       renderCardsGrid();
     }
 
-    function loadMoreCards() {
-      visibleCount += PAGE_SIZE;
-      renderCardsGrid();
-    }
-
-    function getEffectiveCardValues(card) {
-      const fullNum = customOverrides.fullNumber || card.fullNumber;
-      const cleanLast4 = fullNum.replace(/\s+/g, '').slice(-4);
-      return {
-        holder: customOverrides.holder || card.holder,
-        fullNumber: fullNum,
-        last4: cleanLast4,
-        cvv: customOverrides.cvv || card.cvv,
-        expiry: customOverrides.expiry || card.expiry,
-      };
-    }
-
-    // =========================================================================
-    // RENDER CATALOG
-    // =========================================================================
     function renderCardsGrid() {
       const grid = document.getElementById('cardsGrid');
-      const empty = document.getElementById('emptyState');
-      const loadBtn = document.getElementById('loadMoreBtn');
-      const countText = document.getElementById('showingCountText');
-
       const slice = filteredCards.slice(0, visibleCount);
-      countText.textContent = `Showing ${slice.length.toLocaleString()} of ${filteredCards.length.toLocaleString()} cards`;
-
-      if (filteredCards.length === 0) {
-        grid.innerHTML = '';
-        empty.classList.remove('hidden');
-        loadBtn.classList.add('hidden');
-        return;
-      }
-
-      empty.classList.add('hidden');
-      loadBtn.classList.toggle('hidden', visibleCount >= filteredCards.length);
-
-      grid.innerHTML = slice.map((card) => {
-        const vals = getEffectiveCardValues(card);
-        const netBadge = card.network === 'VISA'
-          ? '<span class="font-syne italic font-extrabold text-lg tracking-wider text-white/95">VISA</span>'
-          : '<span class="inline-flex items-center"><span class="w-5 h-5 rounded-full bg-rose-500/90"></span><span class="w-5 h-5 rounded-full bg-amber-400/90 -ml-2"></span></span>';
-
-        return `
-          <article class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 border border-slate-400/15 hover:border-sky-400/35 transition-colors">
-            <div class="card-scene cursor-pointer" onclick="openDetailView(${card.id})">
-              <div class="card-3d relative rounded-2xl p-5 aspect-[1.586/1] flex flex-col justify-between overflow-hidden border border-white/15" style="background: ${card.gradient};">
-                <div class="card-shine"></div>
-                <div class="relative z-10 flex items-start justify-between">
-                  <div>
-                    <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-white/75">DEBIT</span>
-                    <div class="font-syne font-bold text-sm text-white leading-tight mt-0.5">${card.bank}</div>
-                  </div>
-                  ${netBadge}
-                </div>
-                <div class="relative z-10 flex items-center gap-3 my-1">
-                  <div class="emv-chip"></div>
-                  <span class="text-lg">${card.flag}</span>
-                </div>
-                <div class="relative z-10 space-y-2">
-                  <div class="font-mono text-sm tracking-[0.18em] text-white/95">•••• •••• •••• ${vals.last4}</div>
-                  <div class="flex items-end justify-between text-[10px] uppercase tracking-wider text-white/75">
-                    <div>
-                      <div class="text-[9px] opacity-70">Card Holder</div>
-                      <div class="font-semibold text-white text-[11px] truncate max-w-[140px]">${vals.holder}</div>
-                    </div>
-                    <div class="text-right">
-                      <div class="text-[9px] opacity-70">Expires</div>
-                      <div class="font-mono font-bold text-white text-[11px]">${vals.expiry}</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+      document.getElementById('showingCountText').textContent = `Showing ${slice.length} of ${filteredCards.length}`;
+      document.getElementById('emptyState').classList.toggle('hidden', filteredCards.length > 0);
+      document.getElementById('loadMoreBtn').classList.toggle('hidden', visibleCount >= filteredCards.length);
+      grid.innerHTML = slice.map((card) => `
+        <article class="glass-panel rounded-2xl p-4 flex flex-col justify-between gap-4">
+          <div class="card-scene cursor-pointer" onclick="openDetailView(${card.id})">
+            <div class="card-3d rounded-2xl p-5 aspect-[1.586/1] flex flex-col justify-between border border-white/15" style="background:${card.gradient}">
+              <div class="flex justify-between items-start"><span class="font-syne font-bold text-sm text-white">${card.bank}</span><span class="font-syne italic font-extrabold text-white">${card.network === 'VISA' ? 'VISA' : 'MC'}</span></div>
+              <div class="flex items-center gap-3"><div class="emv-chip"></div><span>${card.flag}</span></div>
+              <div class="font-mono text-sm tracking-[0.18em]">•••• •••• •••• ${card.last4}</div>
             </div>
-
-            <div class="space-y-3">
-              <div>
-                <h3 class="font-syne font-bold text-base text-white leading-snug">${card.title}</h3>
-                <p class="text-xs text-slate-400 mt-0.5">${card.flag} ${card.countryName} · ${card.currency}</p>
-              </div>
-              <div class="grid grid-cols-2 gap-2 p-3 rounded-xl bg-navy-950/75 border border-slate-700/50">
-                <div>
-                  <div class="text-[10px] uppercase tracking-wider text-slate-400">Available Balance</div>
-                  <div class="font-mono font-bold text-sm text-emerald-400 mt-0.5">${card.balanceFormatted}</div>
-                </div>
-                <div class="text-right">
-                  <div class="text-[10px] uppercase tracking-wider text-slate-400">One-Time Fee</div>
-                  <div class="font-mono font-bold text-sm text-amber-400 mt-0.5">${card.feeFormatted}</div>
-                </div>
-              </div>
-              <button onclick="openDetailView(${card.id})"
-                class="w-full py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500 text-sky-300 hover:text-white border border-sky-400/30 font-syne font-bold text-xs tracking-wide transition-all cursor-pointer">
-                View Details →
-              </button>
-            </div>
-          </article>
-        `;
-      }).join('');
+          </div>
+          <div>
+            <h3 class="font-syne font-bold text-base text-white">${card.title}</h3>
+            <p class="text-xs text-slate-400">${card.flag} ${card.countryName} · Bal: <span class="text-emerald-400 font-mono">${card.balanceFormatted}</span> · Fee: <span class="text-amber-400 font-mono">${card.feeFormatted}</span></p>
+            <button onclick="openDetailView(${card.id})" class="mt-3 w-full py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500 text-sky-300 hover:text-white border border-sky-400/30 font-syne font-bold text-xs cursor-pointer">View Details →</button>
+          </div>
+        </article>
+      `).join('');
     }
 
-    // =========================================================================
-    // DETAIL VIEW WITH WORKING EYE TOGGLE
-    // =========================================================================
-    function openDetailView(cardId) {
-      selectedCard = allCards.find((c) => c.id === cardId);
+    function openDetailView(id) {
+      selectedCard = allCards.find((c) => c.id === id);
       if (!selectedCard) return;
       showCardNumberInDetail = false;
       document.getElementById('detailFlipInner').classList.remove('is-flipped');
-      renderDetailContent();
+      renderDetail();
       document.getElementById('catalogView').classList.add('hidden');
       document.getElementById('detailView').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    function showCatalog() { document.getElementById('detailView').classList.add('hidden'); document.getElementById('catalogView').classList.remove('hidden'); }
+    function toggleDetailFlip() { document.getElementById('detailFlipInner').classList.toggle('is-flipped'); }
+    function toggleCardNumberVisibility(e) { if (e) e.stopPropagation(); showCardNumberInDetail = !showCardNumberInDetail; renderDetail(); }
 
-    function showCatalog() {
-      document.getElementById('detailView').classList.add('hidden');
-      document.getElementById('catalogView').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function toggleDetailFlip() {
-      document.getElementById('detailFlipInner').classList.toggle('is-flipped');
-    }
-
-    function toggleCardNumberVisibility(e) {
-      if (e) e.stopPropagation();
-      showCardNumberInDetail = !showCardNumberInDetail;
-      renderDetailContent();
-    }
-
-    function renderDetailContent() {
-      if (!selectedCard) return;
-      const card = selectedCard;
-      const vals = getEffectiveCardValues(card);
-      const displayNum = showCardNumberInDetail
-        ? vals.fullNumber
-        : `•••• •••• •••• ${vals.last4}`;
-
-      const eyeIconSvg = showCardNumberInDetail
-        ? `<svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`
-        : `<svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
-
-      const front = document.getElementById('detailCardFront');
-      front.style.background = card.gradient;
-      front.innerHTML = `
-        <div class="card-shine"></div>
-        <div class="relative z-10 flex items-start justify-between">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-white/75">DEBIT</span>
-            <div class="font-syne font-bold text-lg text-white mt-0.5">${card.bank}</div>
-          </div>
-          <span class="font-syne italic font-extrabold text-xl tracking-wider text-white/95">${card.network === 'VISA' ? 'VISA' : 'MC'}</span>
-        </div>
-        <div class="relative z-10 flex items-center gap-3 my-2">
-          <div class="emv-chip"></div>
-          <span class="text-2xl">${card.flag}</span>
-        </div>
-        <div class="relative z-10 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-base sm:text-lg tracking-[0.15em] text-white">${displayNum}</span>
-            <button type="button" onclick="toggleCardNumberVisibility(event)" title="Show/Hide Card Number"
-              class="w-7 h-7 rounded-lg bg-black/35 hover:bg-black/55 border border-white/20 flex items-center justify-center cursor-pointer">
-              ${eyeIconSvg}
-            </button>
-          </div>
-          <div class="flex items-end justify-between text-xs uppercase tracking-wider text-white/75">
-            <div>
-              <div class="text-[10px] opacity-70">Card Holder</div>
-              <div class="font-semibold text-white text-xs sm:text-sm">${vals.holder}</div>
-            </div>
-            <div class="text-right">
-              <div class="text-[10px] opacity-70">Expires</div>
-              <div class="font-mono font-bold text-white text-xs sm:text-sm">${vals.expiry}</div>
-            </div>
-          </div>
-        </div>
+    function renderDetail() {
+      const c = selectedCard;
+      const num = showCardNumberInDetail ? c.fullNumber : `•••• •••• •••• ${c.last4}`;
+      const eye = `<button type="button" onclick="toggleCardNumberVisibility(event)" class="px-2 py-0.5 rounded bg-slate-800 border border-slate-600/50 text-sky-300 text-xs cursor-pointer">${showCardNumberInDetail ? 'Hide' : 'Show'}</button>`;
+      document.getElementById('detailCardFront').style.background = c.gradient;
+      document.getElementById('detailCardFront').innerHTML = `
+        <div class="flex justify-between"><span class="font-syne font-bold text-lg">${c.bank}</span><span class="font-syne italic font-extrabold">${c.network}</span></div>
+        <div class="flex items-center gap-3"><div class="emv-chip"></div><span class="text-2xl">${c.flag}</span></div>
+        <div class="flex items-center justify-between"><span class="font-mono text-base tracking-[0.15em]">${num}</span>${eye}</div>
       `;
-
-      const back = document.getElementById('detailCardBack');
-      back.style.background = card.gradient;
-      back.innerHTML = `
-        <div class="w-full h-11 bg-black/85 mt-6"></div>
-        <div class="px-6 my-auto">
-          <div class="text-[10px] uppercase tracking-wider text-white/70 mb-1">Security Code (CVV)</div>
-          <div class="flex items-center justify-between bg-slate-100 rounded-lg px-4 py-2.5">
-            <span class="font-mono text-xs text-slate-400 italic select-none">NexaPay Verified</span>
-            <span class="font-mono font-bold text-base text-slate-900">${vals.cvv}</span>
-          </div>
-        </div>
-        <div class="px-6 pb-5 flex items-center justify-between text-[10px] text-white/70">
-          <span>Issued by ${card.bank} (${card.countryName})</span>
-          <span class="font-mono">CVV: ${vals.cvv}</span>
-        </div>
-      `;
-
-      document.getElementById('detailCountryPill').textContent = `${card.flag} ${card.countryName}`;
-      document.getElementById('detailNetworkPill').textContent = `${card.network} · ${card.currency}`;
-      document.getElementById('detailTitle').textContent = card.title;
-      document.getElementById('detailDescription').textContent =
-        `Issued by ${card.bank} in ${card.countryName}, the ${card.title} offers instant global acceptance, ${card.currency} settlement, EMV chip security, and priority digital banking access through NexaPay.`;
-
+      document.getElementById('detailCardBack').style.background = c.gradient;
+      document.getElementById('detailCardBack').innerHTML = `<div class="w-full h-10 bg-black/85 mt-6"></div><div class="px-6 my-auto"><div class="bg-white text-slate-900 font-mono font-bold px-4 py-2 rounded-lg text-right">CVV: ${c.cvv}</div></div>`;
+      document.getElementById('detailCountryPill').textContent = `${c.flag} ${c.countryName}`;
+      document.getElementById('detailNetworkPill').textContent = `${c.network} · ${c.currency}`;
+      document.getElementById('detailTitle').textContent = c.title;
+      document.getElementById('detailDescription').textContent = `${c.bank} ${c.tier} Debit in ${c.countryName}. Holder: ${c.holder}, Expiry: ${c.expiry}, Balance: ${c.balanceFormatted}.`;
       document.getElementById('detailSpecs').innerHTML = `
-        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Country</dt><dd class="font-semibold text-white">${card.flag} ${card.countryName}</dd></div>
-        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Card Type</dt><dd class="font-semibold text-white">${card.tier} Debit</dd></div>
-        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Network</dt><dd class="font-semibold text-white">${card.network}</dd></div>
-        <div class="flex justify-between items-center py-2 border-b border-slate-700/50">
-          <dt class="text-slate-400">Card Number</dt>
-          <dd class="flex items-center gap-2 font-mono text-white">
-            <span>${displayNum}</span>
-            <button type="button" onclick="toggleCardNumberVisibility(event)" class="p-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-600/50 cursor-pointer" title="Toggle Number">
-              ${eyeIconSvg}
-            </button>
-          </dd>
-        </div>
-        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Currency</dt><dd class="font-semibold text-white">${card.currency}</dd></div>
-        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Expiry Date</dt><dd class="font-mono text-white">${vals.expiry}</dd></div>
-        <div class="flex justify-between py-2"><dt class="text-slate-400">Available Balance</dt><dd class="font-mono font-bold text-emerald-400">${card.balanceFormatted}</dd></div>
+        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Card Number</dt><dd class="flex items-center gap-2 font-mono">${num} ${eye}</dd></div>
+        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Holder</dt><dd>${c.holder}</dd></div>
+        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Expiry / CVV</dt><dd class="font-mono">${c.expiry} / ${c.cvv}</dd></div>
+        <div class="flex justify-between py-2"><dt class="text-slate-400">Balance</dt><dd class="font-mono text-emerald-400 font-bold">${c.balanceFormatted}</dd></div>
       `;
-
-      document.getElementById('detailBenefits').innerHTML = ALL_BENEFITS.map((b) => `
-        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-navy-950/60 border border-slate-700/40">
-          <span class="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </span>
-          <span class="text-slate-200 text-xs sm:text-sm">${b}</span>
-        </div>
-      `).join('');
-
-      document.getElementById('detailFeeLine').textContent = card.feeFormatted;
-      document.getElementById('detailTotalFee').textContent = card.feeFormatted;
-      document.getElementById('detailPurchaseBtn').textContent = `Purchase for ${card.feeFormatted}`;
+      document.getElementById('detailTotalFee').textContent = c.feeFormatted;
+      document.getElementById('detailPurchaseBtn').textContent = `Purchase for ${c.feeFormatted}`;
     }
 
-    // =========================================================================
-    // PURCHASE MODAL (RESPECTS SELECTED FLOW MODE)
-    // =========================================================================
     function openPurchaseModal() {
       if (!selectedCard) return;
       document.getElementById('modalCardSubtitle').textContent = selectedCard.title;
       document.getElementById('modalCardFee').textContent = selectedCard.feeFormatted;
+      document.getElementById('txRefInput').value = '';
+      document.getElementById('refMatchError').classList.add('hidden');
       resetPurchaseModal();
       document.getElementById('purchaseModal').classList.remove('hidden');
     }
-
-    function closePurchaseModal() {
-      document.getElementById('purchaseModal').classList.add('hidden');
-    }
-
+    function closePurchaseModal() { document.getElementById('purchaseModal').classList.add('hidden'); }
     function resetPurchaseModal() {
       document.getElementById('verifyStepInput').classList.remove('hidden');
       ['verifyStepProcessing', 'verifyStepSuccess', 'verifyStepFailed'].forEach((id) => {
-        const el = document.getElementById(id);
-        el.classList.add('hidden');
-        el.classList.remove('flex');
+        const el = document.getElementById(id); el.classList.add('hidden'); el.classList.remove('flex');
       });
     }
 
     function runVerification() {
-      const txRef = document.getElementById('txRefInput').value.trim() || 'NXP-2026-' + randomDigits(6);
+      const ref = document.getElementById('txRefInput').value.trim();
+      const matched = ref.length > 0 && verifiedRefs.some((r) => r.toLowerCase() === ref.toLowerCase());
+      if (!matched) {
+        document.getElementById('refMatchError').classList.remove('hidden');
+        return;
+      }
+      document.getElementById('refMatchError').classList.add('hidden');
       document.getElementById('verifyStepInput').classList.add('hidden');
-      const proc = document.getElementById('verifyStepProcessing');
-      proc.classList.remove('hidden');
-      proc.classList.add('flex');
+      const proc = document.getElementById('verifyStepProcessing'); proc.classList.remove('hidden'); proc.classList.add('flex');
 
       setTimeout(() => {
-        proc.classList.add('hidden');
-        proc.classList.remove('flex');
-        if (flowMode === 'success') {
-          document.getElementById('successTxRef').textContent = txRef;
-          const suc = document.getElementById('verifyStepSuccess');
-          suc.classList.remove('hidden');
-          suc.classList.add('flex');
+        proc.classList.add('hidden'); proc.classList.remove('flex');
+        const status = flowMode === 'success' ? 'SUCCESS' : 'FAILED';
+        recordHistory({
+          id: 'TX-' + Date.now(),
+          ts: Date.now(),
+          dateStr: new Date().toLocaleString(),
+          ref,
+          status,
+          card: { ...selectedCard }
+        });
+        if (status === 'SUCCESS') {
+          document.getElementById('successTxRef').textContent = ref;
+          const s = document.getElementById('verifyStepSuccess'); s.classList.remove('hidden'); s.classList.add('flex');
         } else {
-          document.getElementById('failedTxRef').textContent = txRef;
-          const fail = document.getElementById('verifyStepFailed');
-          fail.classList.remove('hidden');
-          fail.classList.add('flex');
+          document.getElementById('failedTxRef').textContent = ref;
+          const f = document.getElementById('verifyStepFailed'); f.classList.remove('hidden'); f.classList.add('flex');
         }
-      }, 1100);
+      }, 900);
     }
 
-    // =========================================================================
-    // HIDDEN ADMIN PANEL (BOTTOM LOCK ICON)
-    // =========================================================================
+    function recordHistory(entry) {
+      historyRecords.unshift(entry);
+      saveHistory();
+      renderHistoryList();
+    }
+
+    function renderHistoryList() {
+      document.getElementById('headerHistoryCount').textContent = historyRecords.length;
+      const statusFilter = document.getElementById('historyFilterStatus').value;
+      const q = document.getElementById('historySearchInput').value.trim().toLowerCase();
+      const rows = historyRecords.filter((r) =>
+        (statusFilter === 'ALL' || r.status === statusFilter) &&
+        (!q || r.ref.toLowerCase().includes(q) || (r.card?.title || '').toLowerCase().includes(q) || (r.card?.countryName || '').toLowerCase().includes(q))
+      );
+      const box = document.getElementById('historyList');
+      if (!rows.length) {
+        box.innerHTML = '<div class="p-8 text-center text-slate-400 text-sm rounded-2xl bg-navy-950/60 border border-slate-700/50">No history records match your filter.</div>';
+        return;
+      }
+      box.innerHTML = rows.map((r) => {
+        const isOk = r.status === 'SUCCESS';
+        return `
+          <div onclick="openHistoryDetail('${r.id}')" class="p-4 rounded-2xl bg-navy-950/75 hover:bg-navy-900/90 border ${isOk ? 'border-emerald-500/25' : 'border-rose-500/25'} flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer transition-all">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isOk ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}">${r.status}</span>
+                <span class="font-mono text-xs text-sky-300">${r.ref}</span>
+                <span class="text-xs text-slate-400">${r.dateStr}</span>
+              </div>
+              <div class="font-syne font-bold text-sm text-white mt-1">${r.card?.title || 'Card'} · ${r.card?.flag || ''} ${r.card?.countryName || ''}</div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-mono font-bold text-sm text-amber-400">${r.card?.feeFormatted || ''}</span>
+              <button onclick="deleteHistoryRecord(event, '${r.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white text-xs cursor-pointer">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function deleteHistoryRecord(e, id) {
+      e.stopPropagation();
+      historyRecords = historyRecords.filter((r) => r.id !== id);
+      saveHistory();
+      renderHistoryList();
+    }
+
+    function openHistoryDetail(id) {
+      const r = historyRecords.find((x) => x.id === id);
+      if (!r) return;
+      const c = r.card || {};
+      document.getElementById('historyDetailBody').innerHTML = `
+        <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Status</dt><dd class="font-bold ${r.status === 'SUCCESS' ? 'text-emerald-400' : 'text-rose-400'}">${r.status}</dd></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Reference</dt><dd class="font-mono text-sky-300">${r.ref}</dd></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Card</dt><dd>${c.title || '-'} (${c.countryName || '-'})</dd></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Card Number</dt><dd class="font-mono">${c.fullNumber || '-'}</dd></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Holder / Expiry / CVV</dt><dd class="font-mono">${c.holder || '-'} · ${c.expiry || '-'} · ${c.cvv || '-'}</dd></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Balance</dt><dd class="font-mono text-emerald-400">${c.balanceFormatted || '-'}</dd></div>
+        <div class="flex justify-between py-1.5"><dt class="text-slate-400">Fee</dt><dd class="font-mono text-amber-400">${c.feeFormatted || '-'}</dd></div>
+      `;
+      document.getElementById('historyDetailModal').classList.remove('hidden');
+    }
+    function closeHistoryDetail() { document.getElementById('historyDetailModal').classList.add('hidden'); }
+
+    // Admin Modal
     function openAdminLockModal() {
       document.getElementById('adminPinInput').value = '';
       document.getElementById('adminPinError').classList.add('hidden');
@@ -1151,71 +781,56 @@
       document.getElementById('adminControlsScreen').classList.add('hidden');
       document.getElementById('adminModal').classList.remove('hidden');
     }
-
-    function closeAdminModal() {
-      document.getElementById('adminModal').classList.add('hidden');
-    }
-
+    function closeAdminModal() { document.getElementById('adminModal').classList.add('hidden'); }
     function unlockAdminPanel() {
-      const pin = document.getElementById('adminPinInput').value.trim();
-      if (pin === ADMIN_PIN) {
+      if (document.getElementById('adminPinInput').value.trim() === ADMIN_PIN) {
         document.getElementById('adminPinScreen').classList.add('hidden');
         document.getElementById('adminControlsScreen').classList.remove('hidden');
-        document.getElementById('customHolder').value = customOverrides.holder;
-        document.getElementById('customFullNumber').value = customOverrides.fullNumber;
-        document.getElementById('customCvv').value = customOverrides.cvv;
-        document.getElementById('customExpiry').value = customOverrides.expiry;
-        refreshAdminFlowButtons();
+        renderVerifiedRefs();
+        const cfg = JSON.parse(localStorage.getItem(GH_KEY) || '{}');
+        document.getElementById('ghRepo').value = cfg.repo || '';
+        document.getElementById('ghPath').value = cfg.path || 'nexapay-history.json';
       } else {
         document.getElementById('adminPinError').classList.remove('hidden');
       }
     }
-
-    function setFlowModeFromAdmin(mode) {
-      flowMode = mode;
-      refreshAdminFlowButtons();
-      updateFlowBadge();
+    function renderVerifiedRefs() {
+      document.getElementById('verifiedRefsList').innerHTML = verifiedRefs.map((ref) => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono text-xs">
+          ${ref} <button onclick="removeVerifiedRef('${ref}')" class="text-rose-300 hover:text-white cursor-pointer">✕</button>
+        </span>
+      `).join('');
     }
-
-    function refreshAdminFlowButtons() {
-      const sBtn = document.getElementById('adminFlowSuccessBtn');
-      const fBtn = document.getElementById('adminFlowFailedBtn');
-      sBtn.className = flowMode === 'success'
-        ? 'py-2 rounded-lg text-xs font-bold border border-emerald-400 bg-emerald-500/20 text-emerald-300 cursor-pointer'
-        : 'py-2 rounded-lg text-xs font-bold border border-slate-600 text-slate-400 cursor-pointer';
-      fBtn.className = flowMode === 'failed'
-        ? 'py-2 rounded-lg text-xs font-bold border border-rose-400 bg-rose-500/20 text-rose-300 cursor-pointer'
-        : 'py-2 rounded-lg text-xs font-bold border border-slate-600 text-slate-400 cursor-pointer';
+    function addVerifiedRef() {
+      const v = document.getElementById('newRefInput').value.trim();
+      if (!v) return;
+      if (!verifiedRefs.includes(v)) { verifiedRefs.push(v); saveRefs(); renderVerifiedRefs(); }
+      document.getElementById('newRefInput').value = '';
     }
-
-    function applyCustomization() {
-      const rawNum = document.getElementById('customFullNumber').value.replace(/\D/g, '').slice(0, 16);
-      const formattedNum = rawNum ? rawNum.replace(/(.{4})/g, '$1 ').trim() : '';
-      customOverrides = {
-        holder: document.getElementById('customHolder').value.trim().toUpperCase(),
-        fullNumber: formattedNum,
-        cvv: document.getElementById('customCvv').value.replace(/\D/g, '').slice(0, 3),
-        expiry: document.getElementById('customExpiry').value.trim(),
+    function removeVerifiedRef(ref) { verifiedRefs = verifiedRefs.filter((r) => r !== ref); saveRefs(); renderVerifiedRefs(); }
+    function addManualHistory() {
+      const ref = document.getElementById('manualRef').value.trim() || 'MAN-' + randomDigits(5);
+      const bank = document.getElementById('manualBank').value.trim() || 'Manual Entry Debit';
+      const status = document.getElementById('manualStatus').value;
+      recordHistory({
+        id: 'MAN-' + Date.now(), ts: Date.now(), dateStr: new Date().toLocaleString(),
+        ref, status, card: { title: bank, countryName: 'Global', flag: '🌐', feeFormatted: '$160', balanceFormatted: '$2,600' }
+      });
+      document.getElementById('manualRef').value = '';
+      document.getElementById('manualBank').value = '';
+    }
+    function saveGitHubSyncConfig() {
+      const cfg = {
+        repo: document.getElementById('ghRepo').value.trim(),
+        path: document.getElementById('ghPath').value.trim() || 'nexapay-history.json',
+        token: document.getElementById('ghToken').value.trim(),
       };
-      closeAdminModal();
-      renderCardsGrid();
-      if (selectedCard) renderDetailContent();
+      localStorage.setItem(GH_KEY, JSON.stringify(cfg));
+      syncHistoryToGitHubIfConfigured();
+      alert('GitHub sync settings saved.');
     }
 
-    function resetCustomization() {
-      customOverrides = { holder: '', fullNumber: '', cvv: '', expiry: '' };
-      document.getElementById('customHolder').value = '';
-      document.getElementById('customFullNumber').value = '';
-      document.getElementById('customCvv').value = '';
-      document.getElementById('customExpiry').value = '';
-      closeAdminModal();
-      renderCardsGrid();
-      if (selectedCard) renderDetailContent();
-    }
-
-    window.onload = function () {
-      generateAllCards();
-    };
+    window.onload = function () { generateAllCards(); renderHistoryList(); };
   </script>
 </body>
 </html>
