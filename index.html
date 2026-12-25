@@ -128,8 +128,17 @@
           </div>
           <div>
             <label for="loginPassword" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Password</label>
-            <input id="loginPassword" type="password" required placeholder="Enter password"
-              class="w-full px-4 py-3 rounded-xl bg-navy-950/80 border border-slate-600/40 focus:border-sky-400 text-white text-sm outline-none" />
+            <div class="relative">
+              <input id="loginPassword" type="password" required placeholder="Enter password"
+                class="w-full px-4 py-3 pr-11 rounded-xl bg-navy-950/80 border border-slate-600/40 focus:border-sky-400 text-white text-sm outline-none" />
+              <button type="button" onclick="togglePasswordVisibility('loginPassword', this)" aria-label="Show password"
+                class="absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-400 hover:text-sky-400 cursor-pointer">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
           </div>
           <div id="loginError" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-200 text-xs font-medium">
             Invalid username or password.
@@ -324,13 +333,13 @@
         Cannot Match
       </div>
       <h3 class="font-syne font-extrabold text-2xl sm:text-3xl text-rose-300 mb-2">
-        Reference Number Not Matched
+        Reference Not Matched
       </h3>
       <p class="font-mono text-sm font-bold text-rose-200 bg-rose-950/70 border border-rose-500/40 rounded-xl py-2.5 px-4 mb-4">
         Transaction ID and TRX ID not matched
       </p>
       <div class="rounded-2xl bg-black/45 border border-rose-500/25 p-4 text-left space-y-2 text-sm text-rose-100/90 mb-6">
-        <p class="font-semibold text-white">Payment complete karo aur uski transaction ID / reference number is mein daalo to card purchase ho jayega.</p>
+        <p class="font-semibold text-white">Complete the Payment as shown above & write again Trx-ID / reference number</p>
         <p class="text-xs text-rose-200/80">
           Entered value: <span id="mismatchEnteredRef" class="font-mono font-bold text-rose-300"></span>
         </p>
@@ -493,6 +502,16 @@
       let s = '';
       for (let i = 0; i < len; i++) s += Math.floor(Math.random() * 10);
       return s;
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      btn.innerHTML = isHidden
+        ? `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`
+        : `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
     }
 
     function generateAllCards() {
