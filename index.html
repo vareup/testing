@@ -6,15 +6,15 @@
   <title>NexaPay · Global Banking Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Mono:wght@400;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            syne: ['Syne', 'sans-serif'],
-            sans: ['DM Sans', 'sans-serif'],
+            syne: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
             mono: ['Space Mono', 'monospace'],
           },
           colors: {
@@ -29,8 +29,9 @@
     html, body {
       margin: 0; padding: 0;
       background-color: #020b18; color: #f1f5f9;
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       overflow-x: hidden; min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
     .grid-bg {
       position: fixed; inset: 0;
@@ -48,6 +49,45 @@
       border: 1px solid rgba(148, 163, 184, 0.16);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
+
+    /* Light Mode Overrides */
+    body.light-theme {
+      background-color: #f4f7fb;
+      color: #0f172a;
+    }
+    body.light-theme .grid-bg {
+      background-image:
+        linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+    }
+    body.light-theme .orb-1 { background: rgba(37, 99, 235, 0.09); }
+    body.light-theme .orb-2 { background: rgba(14, 165, 233, 0.08); }
+    body.light-theme .glass-panel {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      color: #0f172a;
+    }
+    body.light-theme .text-white { color: #0f172a !important; }
+    body.light-theme .text-slate-100,
+    body.light-theme .text-slate-200,
+    body.light-theme .text-slate-300 { color: #334155 !important; }
+    body.light-theme .text-slate-400 { color: #64748b !important; }
+    body.light-theme .bg-navy-950\/80,
+    body.light-theme .bg-navy-950\/90,
+    body.light-theme .bg-navy-950\/75,
+    body.light-theme .bg-navy-950\/70,
+    body.light-theme .bg-navy-950\/60,
+    body.light-theme .bg-navy-900 {
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+      border-color: rgba(15, 23, 42, 0.14) !important;
+    }
+    body.light-theme .custom-select option { background-color: #ffffff; color: #0f172a; }
+    body.light-theme footer .text-white,
+    body.light-theme .flip-face .text-white,
+    body.light-theme .card-3d .text-white { color: #ffffff !important; }
+
     .emv-chip {
       width: 42px; height: 30px; border-radius: 6px;
       background: linear-gradient(135deg, #f8e399 0%, #d4a63a 45%, #f5d87e 70%, #9c7219 100%);
@@ -61,9 +101,7 @@
         linear-gradient(90deg, transparent 32%, rgba(92, 62, 8, 0.45) 33%, rgba(92, 62, 8, 0.45) 35%, transparent 36%, transparent 64%, rgba(92, 62, 8, 0.45) 65%, rgba(92, 62, 8, 0.45) 67%, transparent 68%),
         linear-gradient(0deg, transparent 46%, rgba(92, 62, 8, 0.45) 48%, rgba(92, 62, 8, 0.45) 52%, transparent 54%);
     }
-    .card-sheen {
-      position: relative; overflow: hidden;
-    }
+    .card-sheen { position: relative; overflow: hidden; }
     .card-sheen::after {
       content: ''; position: absolute; inset: 0;
       background: linear-gradient(115deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 34%, transparent 55%, rgba(255,255,255,0.08) 100%);
@@ -74,6 +112,11 @@
       user-select: none;
       letter-spacing: 0.12em;
       opacity: 0.85;
+    }
+    .mid-blur {
+      filter: blur(4px);
+      user-select: none;
+      display: inline-block;
     }
     .card-scene { perspective: 1100px; }
     .card-3d { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
@@ -313,8 +356,8 @@
 
   <!-- MODAL: PURCHASE & VERIFICATION -->
   <div id="purchaseModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md">
-    <div class="w-full max-w-md glass-panel rounded-3xl p-6 sm:p-7 border border-slate-400/25 relative animate-fade">
-      <button onclick="closePurchaseModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center cursor-pointer">✕</button>
+    <div class="w-full max-w-lg glass-panel rounded-3xl p-6 sm:p-7 border border-slate-400/25 relative animate-fade max-h-[90vh] overflow-y-auto admin-scroll">
+      <button onclick="closePurchaseModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center cursor-pointer z-10">✕</button>
       <div id="verifyStepInput">
         <h3 class="font-syne font-bold text-lg text-white">Payment Verification</h3>
         <p id="modalCardSubtitle" class="text-xs text-slate-400 mb-4"></p>
@@ -341,11 +384,12 @@
         <h3 class="font-syne font-bold text-lg text-white">Checking Reference &amp; Flow...</h3>
       </div>
 
-      <div id="verifyStepSuccess" class="hidden py-4 flex-col items-center text-center">
-        <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold mb-2">Verified · Match Confirmed</span>
+      <div id="verifyStepSuccess" class="hidden py-2 flex-col text-center">
+        <span class="mx-auto px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold mb-2">Verified · Match Confirmed</span>
         <h3 class="font-syne font-bold text-xl text-white">Card Issuance Approved</h3>
-        <p class="text-xs text-slate-400 mt-2">Reference <span id="successTxRef" class="font-mono text-emerald-300"></span> matched and saved to history.</p>
-        <button onclick="closePurchaseModal()" class="mt-6 w-full py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm cursor-pointer">Done</button>
+        <p class="text-xs text-slate-400 mt-1 mb-4">Reference <span id="successTxRef" class="font-mono text-emerald-300"></span> matched and saved to history. Tap card to flip Front / Back.</p>
+        <div id="successPopupCardMount" class="text-left mb-4"></div>
+        <button onclick="closePurchaseModal()" class="mt-2 w-full py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm cursor-pointer">Done</button>
       </div>
 
       <div id="verifyStepFailed" class="hidden py-4 flex-col items-center text-center">
@@ -393,10 +437,11 @@
 
   <!-- MODAL: HISTORY DETAIL INSPECTOR -->
   <div id="historyDetailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-    <div class="w-full max-w-lg glass-panel rounded-3xl p-6 border border-sky-400/30 relative animate-fade">
-      <button onclick="closeHistoryDetail()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center cursor-pointer">✕</button>
+    <div class="w-full max-w-lg glass-panel rounded-3xl p-6 border border-sky-400/30 relative animate-fade max-h-[90vh] overflow-y-auto admin-scroll">
+      <button onclick="closeHistoryDetail()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center cursor-pointer z-10">✕</button>
       <h3 class="font-syne font-bold text-xl text-white mb-1">Purchase &amp; Card Details</h3>
-      <p class="text-xs text-slate-400 mb-4">Complete audit record for this transaction.</p>
+      <p id="historyDetailSubtitle" class="text-xs text-slate-400 mb-4">Complete audit record for this transaction.</p>
+      <div id="historyDetailCardMount" class="mb-4"></div>
       <dl id="historyDetailBody" class="space-y-2.5 text-sm"></dl>
     </div>
   </div>
@@ -424,7 +469,20 @@
         </div>
 
         <div id="adminControlsScreen" class="hidden space-y-5">
-          <!-- Success / Failed Flow ON-OFF Switch (FIRST AT TOP) -->
+          <!-- Light / Dark Theme Switch -->
+          <div class="p-4 rounded-2xl bg-navy-950/90 border border-sky-400/35 flex items-center justify-between gap-4 shadow-lg">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Portal Appearance</div>
+              <div id="themeModeLabel" class="text-sm font-semibold text-white mt-0.5">Dark Mode Active</div>
+              <div class="text-xs text-slate-400">Switch between Dark Mode and crisp Light Mode</div>
+            </div>
+            <button id="themeToggleBtn" type="button" onclick="toggleThemeMode()"
+              class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold cursor-pointer shrink-0 transition">
+              Light Mode
+            </button>
+          </div>
+
+          <!-- Success / Failed Flow ON-OFF Switch -->
           <div class="p-4 rounded-2xl bg-navy-950/90 border border-sky-400/35 flex items-center justify-between gap-4 shadow-lg">
             <div>
               <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Flow Mode Switch</div>
@@ -499,6 +557,7 @@
     const REFS_KEY = 'nexapay_verified_refs_v1';
     const GH_KEY = 'nexapay_gh_sync_v1';
     const FLOW_KEY = 'nexapay_flow_mode_v1';
+    const THEME_KEY = 'nexapay_theme_mode_v1';
     const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
     const CARD_GRADIENTS = [
@@ -534,9 +593,116 @@
     let visibleCount = PAGE_SIZE;
     let selectedCard = null;
     let flowMode = loadFlowMode();
+    let themeMode = loadThemeMode();
     let showCardNumberInDetail = false;
     let verifiedRefs = loadRefs();
     let historyRecords = loadHistory();
+
+    function loadThemeMode() {
+      return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark';
+    }
+    function applyThemeMode() {
+      const isLight = themeMode === 'light';
+      document.body.classList.toggle('light-theme', isLight);
+      const lbl = document.getElementById('themeModeLabel');
+      const btn = document.getElementById('themeToggleBtn');
+      if (lbl) lbl.textContent = isLight ? 'Light Mode Active' : 'Dark Mode Active';
+      if (btn) btn.textContent = isLight ? 'Dark Mode' : 'Light Mode';
+    }
+    function toggleThemeMode() {
+      themeMode = themeMode === 'light' ? 'dark' : 'light';
+      localStorage.setItem(THEME_KEY, themeMode);
+      applyThemeMode();
+    }
+
+    function formatCardNumberForMode(card, mode) {
+      const raw = (card.fullNumber || '').replace(/\s+/g, '');
+      const first4 = raw.slice(0, 4) || '4000';
+      const last4 = raw.slice(-4) || card.last4 || '0000';
+      const mid = raw.slice(4, 12) || '00000000';
+      const midFormatted = `${mid.slice(0, 4)} ${mid.slice(4, 8)}`;
+      if (mode === 'full') {
+        return `${first4} ${midFormatted} ${last4}`;
+      }
+      if (mode === 'partial_blur') {
+        return `${first4} <span class="mid-blur">${midFormatted}</span> ${last4}`;
+      }
+      return `•••• •••• •••• ${last4}`;
+    }
+
+    function buildFlipCardHTML(card, mode = 'full', idPrefix = 'flip') {
+      const numHtml = formatCardNumberForMode(card, mode);
+      const holderClass = mode === 'full' ? '' : 'blurred-name';
+      return `
+        <div class="flip-scene" onclick="this.querySelector('.flip-inner').classList.toggle('is-flipped')">
+          <div id="${idPrefix}Inner" class="flip-inner">
+            <div class="flip-face card-sheen p-5 flex flex-col justify-between border border-white/20 shadow-2xl" style="background:${card.gradient}">
+              <div class="flex justify-between items-start relative z-10">
+                <div class="flex flex-col leading-tight">
+                  <span class="font-syne font-bold text-base text-white drop-shadow">${card.bank}</span>
+                  <span class="text-[9px] uppercase tracking-[0.2em] text-white/80 font-semibold mt-0.5">${card.tier} · International Debit</span>
+                </div>
+                ${getNetworkLogo(card.network, 'detail')}
+              </div>
+              <div class="flex items-center justify-between relative z-10 my-auto">
+                <div class="flex items-center gap-3">
+                  <div class="emv-chip"></div>
+                  ${getNfcIcon()}
+                  <span class="text-xl">${card.flag}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-black/25 border border-white/15 text-[9px] font-mono text-white/85">VALID WORLDWIDE</span>
+              </div>
+              <div class="space-y-2 relative z-10">
+                <div class="font-mono text-sm sm:text-base tracking-[0.16em] text-white drop-shadow">${numHtml}</div>
+                <div class="flex items-end justify-between text-[9px] uppercase tracking-wider">
+                  <div class="flex flex-col">
+                    <span class="text-white/65 text-[8px]">Card Holder</span>
+                    <span class="font-mono text-xs text-white mt-0.5 ${holderClass}">${card.holder}</span>
+                  </div>
+                  <div class="flex items-end gap-3">
+                    <div class="flex flex-col items-end">
+                      <span class="text-white/65 text-[8px]">Expires</span>
+                      <span class="font-mono text-xs font-bold text-white mt-0.5">${card.expiry}</span>
+                    </div>
+                    <div class="flex flex-col items-end">
+                      <span class="text-white/65 text-[8px]">CVC</span>
+                      <span class="font-mono text-xs font-bold text-amber-300 mt-0.5">${card.cvv}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flip-face flip-back flex flex-col justify-between border border-white/20 shadow-2xl pb-4" style="background:${card.gradient}">
+              <div>
+                <div class="px-4 pt-2 flex justify-between text-[8px] font-mono text-white/75 uppercase tracking-widest">
+                  <span>${card.bank} · Authorized Banking Instrument</span>
+                  <span>24/7 Global Support</span>
+                </div>
+                <div class="w-full h-9 bg-black/90 mt-1.5 shadow-inner"></div>
+              </div>
+              <div class="px-4 space-y-2">
+                <div class="flex items-center gap-2">
+                  <div class="flex-1 bg-slate-100 text-slate-900 rounded px-3 py-1 flex items-center justify-between border border-slate-300">
+                    <span class="text-[9px] italic font-serif text-slate-600">Authorized Signature</span>
+                    <span class="font-mono text-xs font-bold text-slate-900">CVC ${card.cvv}</span>
+                  </div>
+                  <div class="w-8 h-6 rounded holo-badge border border-white/60 shrink-0"></div>
+                </div>
+                <div class="flex items-center justify-between text-[9px] text-white/85 font-mono bg-black/25 rounded-lg px-3 py-1 border border-white/10">
+                  <span>EXP: <strong>${card.expiry}</strong></span>
+                  <span>HOLDER: <strong class="${holderClass}">${card.holder}</strong></span>
+                  <span>${card.currency}</span>
+                </div>
+              </div>
+              <div class="px-4 flex items-end justify-between gap-2 text-[7px] leading-tight text-white/70">
+                <p class="max-w-[78%]">Issued by ${card.bank} under ${card.network} license. Subject to Cardholder Agreement.</p>
+                <div class="shrink-0">${getNetworkLogo(card.network, 'card')}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
 
     function getNetworkLogo(network, size = 'card') {
       if (network === 'VISA') {
@@ -626,6 +792,20 @@
       allCards = list;
       filteredCards = [...list];
       document.getElementById('totalCardsBadge').textContent = `${list.length.toLocaleString()} Active Cards Across 13 Regions`;
+    }
+
+    function rotatePurchasedCardInCatalog(card) {
+      if (!card) return;
+      const currentYear = new Date().getFullYear();
+      const fullNumber = (card.network === 'VISA' ? '4' : '5') + randomDigits(15);
+      card.fullNumber = fullNumber.replace(/(.{4})/g, '$1 ').trim();
+      card.last4 = fullNumber.slice(-4);
+      card.expiry = `${String(1 + Math.floor(Math.random() * 12)).padStart(2, '0')}/${String(currentYear + 4 + Math.floor(Math.random() * 3)).slice(-2)}`;
+      card.cvv = String(100 + Math.floor(Math.random() * 899));
+      applyFilters();
+      if (selectedCard && selectedCard.id === card.id) {
+        renderDetail();
+      }
     }
 
     function loadRefs() {
@@ -775,7 +955,7 @@
 
     function renderDetail() {
       const c = selectedCard;
-      const num = showCardNumberInDetail ? c.fullNumber : `•••• •••• •••• ${c.last4}`;
+      const specNum = showCardNumberInDetail ? formatCardNumberForMode(c, 'partial_blur') : `•••• •••• •••• ${c.last4}`;
       const eye = `<button type="button" onclick="toggleCardNumberVisibility(event)" class="px-2 py-0.5 rounded bg-slate-800 border border-slate-600/50 text-sky-300 text-xs cursor-pointer">${showCardNumberInDetail ? 'Hide' : 'Show'}</button>`;
       document.getElementById('detailCardFront').style.background = c.gradient;
       document.getElementById('detailCardFront').innerHTML = `
@@ -798,12 +978,12 @@
 
         <div class="space-y-2.5 relative z-10">
           <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-base sm:text-lg tracking-[0.16em] text-white drop-shadow">${num}</span>
+            <span class="font-mono text-base sm:text-lg tracking-[0.16em] text-white drop-shadow">•••• •••• •••• ${c.last4}</span>
           </div>
           <div class="flex items-end justify-between text-[10px] uppercase tracking-wider">
             <div class="flex flex-col">
               <span class="text-white/65 text-[8px]">Card Holder</span>
-              <span class="font-mono text-xs sm:text-sm text-white mt-0.5 ${showCardNumberInDetail ? '' : 'blurred-name'}">${c.holder}</span>
+              <span class="font-mono text-xs sm:text-sm text-white mt-0.5 blurred-name">${c.holder}</span>
             </div>
             <div class="flex items-end gap-4">
               <div class="flex flex-col items-end">
@@ -841,7 +1021,7 @@
 
             <div class="flex items-center justify-between text-[9px] text-white/85 font-mono bg-black/25 rounded-lg px-3 py-1.5 border border-white/10">
               <span>EXP: <strong>${c.expiry}</strong></span>
-              <span>HOLDER: <strong class="${showCardNumberInDetail ? '' : 'blurred-name'}">${c.holder}</strong></span>
+              <span>HOLDER: <strong class="blurred-name">${c.holder}</strong></span>
               <span>${c.currency}</span>
             </div>
           </div>
@@ -858,8 +1038,8 @@
       document.getElementById('detailTitle').textContent = c.title;
       document.getElementById('detailDescription').textContent = `${c.bank} ${c.tier} Debit in ${c.countryName}. Expiry: ${c.expiry}, CVC: ${c.cvv}, Balance: ${c.balanceFormatted}. Tap card above to flip and inspect full front & back security details.`;
       document.getElementById('detailSpecs').innerHTML = `
-        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Card Number</dt><dd class="flex items-center gap-2 font-mono">${num} ${eye}</dd></div>
-        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Card Holder</dt><dd class="${showCardNumberInDetail ? '' : 'blurred-name'} font-mono">${c.holder}</dd></div>
+        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Card Number</dt><dd class="flex items-center gap-2 font-mono">${specNum} ${eye}</dd></div>
+        <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Card Holder</dt><dd class="blurred-name font-mono">${c.holder}</dd></div>
         <div class="flex justify-between py-2 border-b border-slate-700/50"><dt class="text-slate-400">Expiry / CVC</dt><dd class="font-mono">${c.expiry} / ${c.cvv}</dd></div>
         <div class="flex justify-between py-2"><dt class="text-slate-400">Balance</dt><dd class="font-mono text-emerald-400 font-bold">${c.balanceFormatted}</dd></div>
       `;
@@ -921,16 +1101,19 @@
       setTimeout(() => {
         proc.classList.add('hidden'); proc.classList.remove('flex');
         const status = flowMode === 'success' ? 'SUCCESS' : 'FAILED';
+        const purchasedSnapshot = { ...selectedCard };
         recordHistory({
           id: 'TX-' + Date.now(),
           ts: Date.now(),
           dateStr: new Date().toLocaleString(),
           ref,
           status,
-          card: { ...selectedCard }
+          card: purchasedSnapshot
         });
         if (status === 'SUCCESS') {
+          rotatePurchasedCardInCatalog(selectedCard);
           document.getElementById('successTxRef').textContent = ref;
+          document.getElementById('successPopupCardMount').innerHTML = buildFlipCardHTML(purchasedSnapshot, 'full', 'successPopupFlip');
           const s = document.getElementById('verifyStepSuccess'); s.classList.remove('hidden'); s.classList.add('flex');
         } else {
           document.getElementById('failedTxRef').textContent = ref;
@@ -990,12 +1173,24 @@
       const r = historyRecords.find((x) => x.id === id);
       if (!r) return;
       const c = r.card || {};
+      const isOk = r.status === 'SUCCESS';
+      document.getElementById('historyDetailSubtitle').textContent = `${r.dateStr} · Reference ${r.ref}`;
+      const mount = document.getElementById('historyDetailCardMount');
+      if (c.fullNumber) {
+        mount.innerHTML = buildFlipCardHTML(c, isOk ? 'full' : 'partial_blur', 'historyFlip');
+      } else {
+        mount.innerHTML = '';
+      }
+      const cardNumRow = isOk
+        ? (c.fullNumber || '-')
+        : formatCardNumberForMode(c, 'partial_blur');
       document.getElementById('historyDetailBody').innerHTML = `
-        <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Status</dt><dd class="font-bold ${r.status === 'SUCCESS' ? 'text-emerald-400' : 'text-rose-400'}">${r.status}</dd></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Status</dt><dd class="font-bold ${isOk ? 'text-emerald-400' : 'text-rose-400'}">${r.status}</dd></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Date &amp; Time</dt><dd class="font-mono text-xs">${r.dateStr || '-'}</dd></div>
         <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Reference</dt><dd class="font-mono text-sky-300">${r.ref}</dd></div>
         <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Card</dt><dd>${c.title || '-'} (${c.countryName || '-'})</dd></div>
-        <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Card Number</dt><dd class="font-mono">${c.fullNumber || '-'}</dd></div>
-        <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Holder / Expiry / CVC</dt><dd class="font-mono">${c.holder || '-'} · ${c.expiry || '-'} · ${c.cvv || '-'}</dd></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Card Number</dt><dd class="font-mono">${cardNumRow}</dd></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Holder / Expiry / CVC</dt><dd class="font-mono">${isOk ? (c.holder || '-') : `<span class="blurred-name">${c.holder || '-'}</span>`} · ${c.expiry || '-'} · ${c.cvv || '-'}</dd></div>
         <div class="flex justify-between py-1.5 border-b border-slate-700/50"><dt class="text-slate-400">Balance</dt><dd class="font-mono text-emerald-400">${c.balanceFormatted || '-'}</dd></div>
         <div class="flex justify-between py-1.5"><dt class="text-slate-400">Fee</dt><dd class="font-mono text-amber-400">${c.feeFormatted || '-'}</dd></div>
       `;
@@ -1029,6 +1224,7 @@
       if (document.getElementById('adminPinInput').value.trim() === ADMIN_PIN) {
         document.getElementById('adminPinScreen').classList.add('hidden');
         document.getElementById('adminControlsScreen').classList.remove('hidden');
+        applyThemeMode();
         syncFlowSwitchUI();
         renderVerifiedRefs();
         const cfg = JSON.parse(localStorage.getItem(GH_KEY) || '{}');
@@ -1076,6 +1272,7 @@
     function saveAdminSettings() {
       saveFlowMode();
       saveRefs();
+      localStorage.setItem(THEME_KEY, themeMode);
       const repo = document.getElementById('ghRepo').value.trim();
       const path = document.getElementById('ghPath').value.trim() || 'nexapay-history.json';
       const token = document.getElementById('ghToken').value.trim();
@@ -1088,7 +1285,7 @@
       setTimeout(() => toast.classList.add('hidden'), 2500);
     }
 
-    window.onload = function () { generateAllCards(); renderHistoryList(); };
+    window.onload = function () { applyThemeMode(); generateAllCards(); renderHistoryList(); };
   </script>
 </body>
 </html>
